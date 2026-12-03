@@ -1,0 +1,1 @@
+{"kind":"worldkit-model-context","schemaVersion":1,"compilerVersion":1,"composition":{"mode":"template","initialTemplate":"base"},"assets":{"scene":{"path":"reference.png","sha256":"9bc3fcf33ad6f1f9fc9a75b05c3706429016ced3d5963eb0499a9f4f5614c6d1","format":"png"}},"templates":{"base":{"textFile":"base.txt","references":["scene"]}},"events":{}}

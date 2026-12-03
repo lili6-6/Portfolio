@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Z 字雪脊 · 场景预览</title>
+  <link rel="stylesheet" href="./scene/camera-panel.css">
+  <style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0d1720;color:#d9e9f0;font:16px "Segoe UI","Microsoft YaHei",sans-serif}#loading{position:fixed;inset:0;z-index:20;display:grid;place-content:center;gap:18px;text-align:center;background:#0d1720}#loading p{margin:0;color:#a8bfce;font-size:14px}#loading a{color:#d9e9f0}#loading-indicator{width:24px;height:24px;border:2px solid #345264;border-top-color:#d9e9f0;border-radius:50%;margin:0 auto;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){#loading-indicator{animation:none}}</style>
+  <script type="importmap">{"imports":{"three":"./runtime/three.js","@worldkit/player-input/contracts":"./runtime/player-input-contracts.js","@worldkit/creator-host/model-context":"./runtime/model-context.js","@worldkit/three":"./runtime/worldkit-three.js"}}</script>
+</head>
+<body>
+  <div id="loading" role="status"><span id="loading-indicator" aria-hidden="true"></span><span>正在准备雪山场景</span><p id="loading-label"></p></div>
+  <nav id="scene-toolbar" aria-label="场景工具" hidden>
+    <button type="button" data-open-tools="quality" aria-controls="quality-panel" aria-expanded="false"><span data-active-quality>画质</span> <kbd>P</kbd></button>
+    <button type="button" data-open-tools="camera" aria-controls="camera-panel" aria-expanded="false">镜头 <kbd>C</kbd></button>
+    <button type="button" data-hide-tools aria-label="隐藏工具 H" title="按 H 恢复工具">隐藏 <kbd>H</kbd></button>
+  </nav>
+  <aside id="quality-panel" class="scene-panel" aria-label="画面层级" hidden>
+    <header><h2>画面层级</h2><button type="button" data-close-quality>收起 <kbd>P</kbd></button></header>
+    <div data-quality-options class="quality-options" aria-label="画质档位"></div>
+    <p data-quality-status class="scene-status" role="status"></p>
+  </aside>
+  <aside id="camera-panel" class="scene-panel" aria-label="勘景相机" hidden>
+    <header><div><h2>勘景相机</h2><p data-camera-status aria-live="polite"></p></div><button type="button" data-close-camera>收起 <kbd>C</kbd></button></header>
+    <div data-camera-modes class="camera-modes"></div>
+    <div data-camera-follow class="camera-follow" aria-label="跟随视角"></div>
+    <h3>固定机位</h3>
+    <div data-camera-shots class="camera-shots"></div>
+    <p data-camera-help class="camera-help"></p>
+  </aside>
+  <script type="module" src="./scene/player.js"></script>
+</body>
+</html>

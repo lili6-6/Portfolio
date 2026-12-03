@@ -1,0 +1,28 @@
+{
+  "kind": "worldkit-ui-bundle",
+  "schemaVersion": 1,
+  "runtimeAbiVersion": "world-ui-web/1",
+  "catalog": {
+    "path": "catalog.json",
+    "sha256": "2e554db8e2ef65c108d58a65b9c6ead15a690bf6da7cb1ca6a2c6d88b9575c86"
+  },
+  "definition": {
+    "path": "definition.json",
+    "sha256": "1e77ec6849dcbb6866170ee264eee413f5909744095752e530818688abfdee0b"
+  },
+  "stateSchema": {
+    "path": "state.schema.json",
+    "sha256": "46eaae2a2157bb7890e8949b701157b23cf7cb9b338f08b8a57ef8bbb820c6d6"
+  },
+  "module": {
+    "path": "components.mjs",
+    "sha256": "4c7ff89422537064ab54dfd3a9b1bb24b16d6bd89d0b687e5cc7048eb706372f"
+  },
+  "styles": [
+    {
+      "path": "components.css",
+      "sha256": "b928dfb8ba52c86b91e008e3aa4943a40755c80b8908bbcfa07318b94f0e7f55"
+    }
+  ],
+  "assets": []
+}

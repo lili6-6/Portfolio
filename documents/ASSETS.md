@@ -1,76 +1,30 @@
-# ASSETS.md — 资产规范
+# 素材与目录规范
 
-> 本规范定义作品集所有静态资产（图片、视频）的命名、格式与上传规则。
-> 配合 `AGENTS.md` 使用。
+## 原始素材：根目录 assets/
 
----
+此目录仅在本地保留，不参与网站部署。
 
-## 一、上传规则
+- `projects/<项目>/`：完整项目原始素材；原有网页加工素材保存在项目的 `exports/` 下。
+- `internships/loopit/`：实习截图、视频、论文及 `demo-packages/` 中的原始 ZIP。
+- `music/`：音乐作品原件、封面与已有导出版本。
+- `profile/`：个人照片与二维码。
+- `awards/`：原始证书、海报和网页导出图片。
 
-**只上传以下文件/文件夹到 GitHub：**
+## 网站素材：website/assets/
 
-| 文件/目录 | 说明 |
-|---|---|
-| `index.html` | 作品集核心页面 |
-| `img/` | 所有图片素材 |
-| `video/` | 所有展示视频 |
-| `README.md` | 仓库说明 |
-| `AGENTS.md` | 维护规范 |
-| `ASSETS.md` | 资产规范 |
-| `WORKFLOW.md` | 工作流规范 |
-| `CONTENT.md` | 内容规范 |
+只放网页实际引用的素材副本，与原始素材库独立。
 
-**严禁上传：**
-- 本地 Unity 项目文件夹（`3d音游/`、`glowBorn/`、`halfWay/` 等）
-- `.docx`、`.pptx` 等文档文件
-- `简历/` 等个人隐私文件夹
-- `index旧.html` 等历史备份文件
-- 任何 `.git/` 以外的临时文件
+- `projects/<项目>/images/`、`videos/`：项目截图与视频。
+- `internships/loopit/`：实习展示素材。
+- `music/<作品>/`：音乐和封面。
+- `profile/`、`awards/`：个人资料展示图片、证书和海报。
 
----
+所有引用相对于 `website/index.html`，不得指向站点外的 `../../assets/` 或 `资料/`。图片需提供有意义的中文 alt。展示视频优先使用兼容浏览器的 MP4，并设置封面。
 
-## 二、图片命名 (`img/`)
+## 完整试玩：website/demos/
 
-| 类型 | 命名格式 | 示例 |
-|---|---|---|
-| 项目截图 | `project{N}_{序号}.{jpg\|png}` | `project1_1.jpg`、`project6_1.png` |
-| 项目子截图 | `project{N}_app{序号}.{jpg\|png}` | `project1_app1.jpg` |
-| 项目特殊图 | `project{N}_{描述}.{jpg\|png}` | `project2_steam.jpg`、`project2_boss.jpg` |
-| 获奖证书 | `award{N}.jpg` | `award1.jpg` ~ `award7.jpg` |
-| 其他素材 | 全小写英文，下划线分隔 | `ccf_poster.jpg`、`github_qrcode.jpg` |
+保留两套完整静态网页包的内部结构，不单独改名或挪动包内模型、脚本、WASM 和纹理。更新时使用完整包并检查相对路径。
 
-**规则：**
-- 全部使用英文小写 + 下划线，**禁止**中文文件名
-- 图片格式统一为 `.jpg` 或 `.png`（项目6 使用 `.png`，其余为 `.jpg`）
-- 项目编号 `project1` ~ `project6` 必须与 `index.html` 中的 JavaScript `projects` 数组顺序一致
+## 资料与旧版本
 
----
-
-## 三、视频命名 (`video/`)
-
-| 项目 | 视频文件名 |
-|---|---|
-| 3D音游手机系统 | `rhythm-phone-system.mp4` |
-| GlowBorn / 光裔 | `glowborn.mp4` |
-| 情绪漂流瓶 | `emotion-drift-bottle.mp4` |
-| HalfWay / 中途 | `halfway.mp4` |
-| Kinect 皮影动捕 | `kinect-shadow.mp4` |
-| 遗忘之匣·回响 | `CasketOfOblivion.mp4` |
-
-**规则：**
-- 格式统一为 `.mp4`，H.264 编码
-- 命名使用英文小写 + 连字符（`-`），**特殊保留原名**（如 `CasketOfOblivion.mp4` 保持原样）
-- 单个视频建议 **控制在 50MB 以内**，总视频大小不超过 200MB
-
----
-
-## 四、文件质量要求
-
-| 项目 | 要求 |
-|---|---|
-| 图片格式 | JPG（质量 85%+）或 PNG（截图类） |
-| 图片尺寸 | 推荐 1920×1080 或同比例，单张不超过 2MB |
-| 视频格式 | MP4 / H.264 |
-| 视频尺寸 | 推荐 1080p，码率 2-5 Mbps |
-| 视频大小 | 单个不超过 50MB，总数不超过 200MB |
-| 代码编码 | UTF-8（无 BOM） |
+简历、Word、PPT 和旧打包存入根目录 `资料/`，由 Git 忽略。无需单独的 archives 目录；试玩原包归实习素材，历史作品集包归 `资料/作品集文档/打包/`。

@@ -1,0 +1,46 @@
+{
+  "shared_ground_animation_count": 12,
+  "native_runtime_complete": false,
+  "vehicle_linked": [
+    {
+      "vehicle": "雪地滑板",
+      "native_states": "人物/共享人物_001/状态机/载具联动/雪地滑板/原生行走待机状态与过渡.json",
+      "reference_states": "人物/共享人物_001/状态机/载具联动/雪地滑板/参考行走骑乘状态机.json"
+    },
+    {
+      "vehicle": "自行车",
+      "native_states": "人物/共享人物_001/状态机/载具联动/自行车/原生行走待机状态与过渡.json",
+      "reference_states": "人物/共享人物_001/状态机/载具联动/自行车/参考行走骑乘状态机.json"
+    },
+    {
+      "vehicle": "悬浮板",
+      "native_states": "人物/共享人物_001/状态机/载具联动/悬浮板/原生行走待机状态与过渡.json",
+      "reference_states": "人物/共享人物_001/状态机/载具联动/悬浮板/参考行走骑乘状态机.json"
+    },
+    {
+      "vehicle": "滑板",
+      "native_states": "人物/共享人物_001/状态机/载具联动/滑板/原生行走待机状态与过渡.json",
+      "reference_states": "人物/共享人物_001/状态机/载具联动/滑板/参考行走骑乘状态机.json"
+    },
+    {
+      "vehicle": "单板滑雪",
+      "native_states": "人物/共享人物_001/状态机/载具联动/单板滑雪/原生行走待机状态与过渡.json",
+      "reference_states": "人物/共享人物_001/状态机/载具联动/单板滑雪/参考行走骑乘状态机.json"
+    },
+    {
+      "vehicle": "双板滑雪",
+      "native_states": "人物/共享人物_001/状态机/载具联动/双板滑雪/原生行走待机状态与过渡.json",
+      "reference_states": "人物/共享人物_001/状态机/载具联动/双板滑雪/参考行走骑乘状态机.json"
+    },
+    {
+      "vehicle": "火箭翼",
+      "native_states": "人物/共享人物_001/状态机/载具联动/火箭翼/原生行走待机状态与过渡.json",
+      "reference_states": "人物/共享人物_001/状态机/载具联动/火箭翼/参考行走骑乘状态机.json"
+    },
+    {
+      "vehicle": "滑翔伞",
+      "native_states": "人物/共享人物_001/状态机/载具联动/滑翔伞/原生行走待机状态与过渡.json",
+      "reference_states": "人物/共享人物_001/状态机/载具联动/滑翔伞/参考行走骑乘状态机.json"
+    }
+  ]
+}

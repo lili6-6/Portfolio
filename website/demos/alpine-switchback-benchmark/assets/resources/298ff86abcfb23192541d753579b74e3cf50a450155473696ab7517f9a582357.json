@@ -1,0 +1,170 @@
+{
+  "schema": "rr.authored.web-rider-fsm/v1",
+  "origin": "web reference, not native dispatcher",
+  "initial": "ground_idle",
+  "states": [
+    "ground_idle",
+    "walk_start",
+    "walking",
+    "walk_stop",
+    "jogging",
+    "running",
+    "falling",
+    "landing",
+    "running_uphill",
+    "running_downhill",
+    "slope_sliding",
+    "jump_start",
+    "crouch_idle",
+    "crouch_walk",
+    "sprinting",
+    "walking_uphill",
+    "walking_downhill",
+    "crouching",
+    "standing_up",
+    "rising",
+    "mounting",
+    "riding_idle",
+    "riding_moving",
+    "dismounting"
+  ],
+  "transitions": [
+    {
+      "source": "ground_idle",
+      "target": "walk_start",
+      "condition": "input_magnitude > 0.05"
+    },
+    {
+      "source": "walk_start",
+      "target": "walking",
+      "condition": "clip_finished && moving"
+    },
+    {
+      "source": "walking",
+      "target": "walk_stop",
+      "condition": "input_magnitude <= 0.05"
+    },
+    {
+      "source": "walk_stop",
+      "target": "ground_idle",
+      "condition": "clip_finished"
+    },
+    {
+      "source": "ground",
+      "target": "mounting",
+      "condition": "interact && in_range && stopped && mount_clip_exists"
+    },
+    {
+      "source": "mounting",
+      "target": "riding_idle",
+      "condition": "clip_finished"
+    },
+    {
+      "source": "riding_idle",
+      "target": "riding_moving",
+      "condition": "abs(speed) > 0.1"
+    },
+    {
+      "source": "riding_moving",
+      "target": "riding_idle",
+      "condition": "abs(speed) < 0.05"
+    },
+    {
+      "source": "riding_idle",
+      "target": "dismounting",
+      "condition": "interact && stopped && dismount_clip_exists"
+    },
+    {
+      "source": "dismounting",
+      "target": "ground_idle",
+      "condition": "clip_finished"
+    },
+    {
+      "source": "ground",
+      "target": "running",
+      "condition": "moving && gait == run"
+    },
+    {
+      "source": "ground",
+      "target": "jogging",
+      "condition": "moving && gait == jog"
+    },
+    {
+      "source": "ground",
+      "target": "sprinting",
+      "condition": "moving && (shift || gait == sprint)"
+    },
+    {
+      "source": "ground",
+      "target": "crouching",
+      "condition": "C && grounded"
+    },
+    {
+      "source": "crouching",
+      "target": "crouch_idle",
+      "condition": "reference_blend_elapsed >= 0.3"
+    },
+    {
+      "source": "crouch_idle",
+      "target": "crouch_walk",
+      "condition": "moving"
+    },
+    {
+      "source": "crouch",
+      "target": "standing_up",
+      "condition": "C"
+    },
+    {
+      "source": "ground",
+      "target": "jump_start",
+      "condition": "space && grounded && standing"
+    },
+    {
+      "source": "jump_start",
+      "target": "rising",
+      "condition": "pose_duration_elapsed && vertical_speed > 0"
+    },
+    {
+      "source": "rising",
+      "target": "falling",
+      "condition": "vertical_speed <= 0"
+    },
+    {
+      "source": "ground",
+      "target": "falling",
+      "condition": "terrain_drop > 0.15"
+    },
+    {
+      "source": "falling",
+      "target": "landing",
+      "condition": "floor_contact && descending"
+    },
+    {
+      "source": "landing",
+      "target": "ground",
+      "condition": "animation_finished(landing)"
+    },
+    {
+      "source": "ground",
+      "target": "slope_sliding",
+      "condition": "steep_surface"
+    }
+  ],
+  "missing_policy": "If full entry/exit clip is missing, E reports the gap. Explicit direct-equip button changes mode without pretending to play mount/dismount.",
+  "root_motion_policy": "Ground clips are kept in place; controller handles world displacement. Mounted relative placement is retained.",
+  "blend_parameters": [
+    "inputMagnitude",
+    "groundSpeed",
+    "vehicleSpeed",
+    "steering",
+    "stateElapsed",
+    "clipPhase",
+    "fadeSeconds"
+  ],
+  "reference_only_features": [
+    "sprint speed layer",
+    "crouch crossfade and gait",
+    "jump impulse/gravity",
+    "terrain collision and slope selection"
+  ]
+}

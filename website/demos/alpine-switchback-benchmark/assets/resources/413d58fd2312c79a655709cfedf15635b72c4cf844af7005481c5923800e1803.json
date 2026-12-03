@@ -1,0 +1,56 @@
+{
+  "features": [
+    {
+      "feature": "待机、行走起停",
+      "origin": "原始人物动作",
+      "status": "已接入参考控制器"
+    },
+    {
+      "feature": "慢跑、跑步",
+      "origin": "独立原始 JOGG / RUN",
+      "status": "已接入，可选移动方式"
+    },
+    {
+      "feature": "冲刺",
+      "origin": "复用 RUN + 网页速度层",
+      "status": "参考实现，无独立原生冲刺状态声明"
+    },
+    {
+      "feature": "蹲下、蹲姿、站起",
+      "origin": "菜单蹲姿截段 + 网页混合",
+      "status": "参考实现，非原生玩法蹲伏链"
+    },
+    {
+      "feature": "蹲走",
+      "origin": "蹲姿与小幅步态混合",
+      "status": "参考近似，含脚部穿地保护"
+    },
+    {
+      "feature": "起跳、腾空、下落、落地",
+      "origin": "BOARDWALK 起跳姿势参考 + 原始 FALL/LANDING",
+      "status": "参考弹道，落地完整动作播完"
+    },
+    {
+      "feature": "上下坡行走／跑步",
+      "origin": "原始坡面动作",
+      "status": "参考地形选择"
+    },
+    {
+      "feature": "陡坡滑落",
+      "origin": "原始滑落动作",
+      "status": "参考地形接触与保护"
+    },
+    {
+      "feature": "转向与移动输入",
+      "origin": "网页参考控制器",
+      "status": "按移动方向转身；非独立原生侧移／急转动作"
+    },
+    {
+      "feature": "摔倒起身、游泳、攀爬、翻越",
+      "origin": "本阶段未接入",
+      "status": "不包含在当前基础功能完成项"
+    }
+  ],
+  "visual_acceptance": "Not completed this turn: local browser automation disabled in Work settings.",
+  "controller_tests_passed": 7
+}

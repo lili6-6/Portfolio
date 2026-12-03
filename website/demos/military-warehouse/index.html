@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:,">
+    <meta name="theme-color" content="#202724">
+    <title>DEPOT 07 · 军事仓库</title>
+    <script type="module" crossorigin src="./assets/index-CFsz-ynW.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BHMbrL9g.css">
+  </head>
+  <body>
+    <canvas id="scene" tabindex="-1" aria-label="军事仓库三维场景"></canvas>
+    <aside id="setup" aria-label="场景设置">
+      <form id="settings">
+        <fieldset>
+          <legend>画面档位</legend>
+          <div class="choices quality-choices">
+            <label><input type="radio" name="quality" value="white"><span>白模<small></small></span></label>
+            <label><input type="radio" name="quality" value="color"><span>彩模<small></small></span></label>
+            <label><input type="radio" name="quality" value="materials"><span>彩模 + 材质<small></small></span></label>
+            <label><input type="radio" name="quality" value="lighting" checked><span>彩模 + 材质 + 光影<small></small></span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>镜头模式</legend>
+          <div class="choices camera-choices">
+            <label><input type="radio" name="camera" value="fixed" checked><span>固定</span></label>
+            <label><input type="radio" name="camera" value="free"><span>自由</span></label>
+            <label><input type="radio" name="camera" value="follow"><span>跟随</span></label>
+            <label><input type="radio" name="camera" value="film"><span>演出</span></label>
+          </div>
+        </fieldset>
+        <label id="view-setting" class="view-setting"><span>视角</span><select name="view" id="view"></select></label>
+      </form>
+    </aside>
+  </body>
+</html>
+

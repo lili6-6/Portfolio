@@ -1,51 +1,34 @@
-# CONTENT.md — 内容与代码规范
+# 内容与代码规范
 
-> 本规范定义 `index.html` 中静态资源引用、JavaScript 数据维护及描述风格。
-> 配合 `AGENTS.md` 使用。
+## 页面入口与资源路径
 
----
-
-## 一、路径格式
-
-`index.html` 中所有静态资源使用**相对路径**，格式固定为：
+网站入口为 `website/index.html`，部署和本地服务都以 `website/` 为根目录。页面中的静态资源使用相对路径，例如：
 
 ```html
-<!-- 图片 -->
-<img src="img/project1_1.jpg" alt="描述" />
-
-<!-- 视频 -->
-<video src="video/glowborn.mp4" poster="img/project2_1.jpg"></video>
+<img src="assets/projects/glowborn/images/project2_1.jpg" alt="GlowBorn 主界面">
+<a href="demos/military-warehouse/index.html">军事仓库 · 在线试玩</a>
 ```
 
-**规则：**
-- 路径必须以 `img/` 或 `video/` 开头，不加 `./` 前缀
-- 图片 `alt` 属性必须填写中文描述
-- 视频 `poster` 属性引用对应的封面图
+页面不得依赖站点目录以外的本地原件。外部新窗口链接使用 `target="_blank" rel="noopener noreferrer"`。
 
----
+## 页面数据
 
-## 二、JS 数据维护
+CSS 集中于页面前部的 style；技术能力、项目、获奖、证书和音乐作品保存在内嵌脚本的 `skills`、`projects`、`awards`、`certificates`、`otherWorks` 数组中。实习模块目前为静态 HTML。
 
-项目中所有数据定义在 `index.html` 内 `<script>` 标签的常量中：
+## 表达风格
 
-| 常量名 | 用途 |
-|---|---|
-| `skills` | 技术能力模块（6项） |
-| `projects` | 项目作品数据（6项） |
-| `awards` | 获奖经历列表 |
-| `certificates` | 证书图片列表 |
-| `filters` | 筛选分类 |
+面向游戏开发技术岗，使用简洁、具体的职责和成果表述。重点说明架构、系统实现、工程交付与个人贡献。公司背景、论文署名及发表状态应有依据；尚未验证的能力不写成已完成适配。
 
-修改内容时直接编辑对应数组即可，CSS 样式集中在前部的 `<style>` 中。
+新增素材先放入根目录 `assets/` 的相应分类，再将网站要使用的版本复制到 `website/assets/` 并更新引用。
 
----
+## 求职内容组织
 
-## 三、内容描述风格
+按具体技术对象、承担的开发工作和实现结果组织描述。首页优先展示 WorldKit 引擎与 Atlas 资产库；Codex、Antigravity 属于开发方法，Skill 为配套流程沉淀。个人项目中的历史工具记录按实际情况保留。
 
-**所有项目描述、时间线描述、标签描述必须偏技术向**，面向技术岗面试官阅读：
+实践概况统计企业实习、个人项目、技术报告、发布和获奖记录，不计数试玩场景。时间线按开始时间倒序，明确实习与项目类型。避免用未测量的比例、效率数据或未完成适配强化成果。
 
-- 使用技术术语描述系统实现，而非游戏体验感受
-- 强调架构设计、模块划分、技术选型、实现手段
-- 时间线描述格式：`核心技术点1、核心技术点2、...`
-- 标签（tags）优先使用技术关键词（如 `ScriptableObject`、`行为树`、`RenderTexture`），而非泛化形容词
-- 如有不确定如何用技术语言表达的内容，向作者（刘嘉琳）确认补充
+写法参考：[MIT 项目、行动与结果框架](https://capd.mit.edu/resources/career-toolkit-crafting-an-effective-resume/)、[UT Dallas 技术简历建议](https://engineering.utdallas.edu/engage/students/technical-resume-best-standards-and-practices/)。
+
+技术能力写可迁移的知识、方法和解决问题的范围，不按资产库、控制系统等具体实习工作拆卡，也不复述项目任务。公司、平台和工作成果的具体内容放在实习或项目经历中；开发工具可在能力中保留。
+
+实习截图与视频由作者后续提供，未提供时使用占位。自动化验证产生的截图仅作为本地检查记录，不默认放入网站展示或原始素材库。

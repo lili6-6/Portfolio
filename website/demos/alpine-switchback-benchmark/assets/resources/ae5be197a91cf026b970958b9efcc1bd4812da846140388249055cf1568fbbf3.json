@@ -1,0 +1,103 @@
+{
+  "body": {
+    "heightMeters": 1.85,
+    "radiusMeters": 0.28
+  },
+  "modelYawRadians": 3.141592653589793,
+  "inputDeadzone": 0.05,
+  "speeds": {
+    "walk": 1.35,
+    "jog": 3.1,
+    "sprint": 5.4,
+    "crouch": 1.05,
+    "air": 2.5
+  },
+  "states": {
+    "ground_idle": {
+      "clip": "rr-ground-idle:ID05_PS00_male_STAND_IDLE",
+      "duration": 11.466666221618652,
+      "loop": true,
+      "sourceRelativePath": "动画/基础人物动画/基础控制动画/000001CC63B79BB2.glb",
+      "referenceAuthored": false
+    },
+    "walk_start": {
+      "clip": "rr-walk-start:ID05_PS99_male_CONCRETE_START",
+      "duration": 2.2333333492279053,
+      "loop": false,
+      "sourceRelativePath": "动画/基础人物动画/基础控制动画/000001708225B7D7.glb",
+      "referenceAuthored": false
+    },
+    "walking": {
+      "clip": "rr-walking:ID05_PS99_male_WALK",
+      "duration": 2.433333396911621,
+      "loop": true,
+      "sourceRelativePath": "动画/基础人物动画/基础控制动画/00000170822586B0.glb",
+      "referenceAuthored": false
+    },
+    "walk_stop": {
+      "clip": "rr-walk-stop:ID05_PS99_male_CONCRETE_STOP_LEFT",
+      "duration": 2.2333333492279053,
+      "loop": false,
+      "sourceRelativePath": "动画/基础人物动画/基础控制动画/000001708225B7F0.glb",
+      "referenceAuthored": false
+    },
+    "jogging": {
+      "clip": "rr-jogging:jogging",
+      "duration": 1.7333333492279053,
+      "loop": true,
+      "sourceRelativePath": "动画/基础人物动画/基础控制动画/jogging.glb",
+      "referenceAuthored": false
+    },
+    "running": {
+      "clip": "rr-running:running",
+      "duration": 1.2999999523162842,
+      "loop": true,
+      "sourceRelativePath": "动画/基础人物动画/基础控制动画/running.glb",
+      "referenceAuthored": false
+    },
+    "falling": {
+      "clip": "rr-falling:falling",
+      "duration": 1.9666666984558105,
+      "loop": true,
+      "sourceRelativePath": "动画/基础人物动画/基础控制动画/falling.glb",
+      "referenceAuthored": false
+    },
+    "landing": {
+      "clip": "rr-landing:landing",
+      "duration": 2.5333333015441895,
+      "loop": false,
+      "sourceRelativePath": "动画/基础人物动画/基础控制动画/landing.glb",
+      "referenceAuthored": false
+    },
+    "jump_start": {
+      "clip": "rr-jump-start:jump_start",
+      "duration": 0.2499999850988388,
+      "loop": false,
+      "sourceRelativePath": "动画/基础人物动画/参考补齐/jump_start.glb",
+      "referenceAuthored": true
+    },
+    "crouch_idle": {
+      "clip": "rr-crouch-idle:crouch_idle",
+      "duration": 4,
+      "loop": true,
+      "sourceRelativePath": "动画/基础人物动画/参考补齐/crouch_idle.glb",
+      "referenceAuthored": true
+    },
+    "crouch_walk": {
+      "clip": "rr-crouch-walk:crouch_walk",
+      "duration": 2.433333396911621,
+      "loop": true,
+      "sourceRelativePath": "动画/基础人物动画/参考补齐/crouch_walk.glb",
+      "referenceAuthored": true
+    }
+  },
+  "sourceFSM": "rr.authored.web-rider-fsm/v1",
+  "adaptation": "Package-owned semantic decisions; shared SDK fixed clock, collision and animation. Source visual faces -Z; model-only yaw offset aligns it to native actor +Z. Sprint reuses RUN; crouch and jump are supplied reference animations. Responsiveness revision: SDK bounded turning, direct locomotion-loop blends, 0.18-second landing control lock and 0.42-second stationary recovery. Source clips unchanged; mounted sprint/jump input preserved.",
+  "recovery": {
+    "landingControlLockSeconds": 0.18,
+    "landingIdleSeconds": 0.42
+  },
+  "locomotion": {
+    "stopSpeedThresholdMetersPerSecond": 0.6
+  }
+}

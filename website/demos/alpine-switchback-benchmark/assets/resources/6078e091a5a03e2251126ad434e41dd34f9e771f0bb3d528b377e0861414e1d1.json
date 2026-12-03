@@ -1,0 +1,38 @@
+{
+  "source": "人物/共享人物_001/主体/人物主体.glb",
+  "output": "人物/共享人物_001/主体/人物主体.glb",
+  "geometryPositionsChanged": 0,
+  "duplicateWeightsAggregated": true,
+  "totalWeightPreserved": true,
+  "nativeAnimationCurvesChanged": 0,
+  "nativeClothRecovered": false,
+  "origin": "Authored preview skin fallback, not recovered native rigging.",
+  "errors": 0,
+  "warnings": 0,
+  "report": [
+    {
+      "mesh": "MAD_CHR_Head_001_M_LODM__rrnode_299",
+      "verticesChanged": 59,
+      "influencesRetargeted": 59,
+      "rule": "Auxiliary influence redirected to strongest existing non-auxiliary joint on the same vertex; duplicate joint weights aggregated without changing total influence."
+    },
+    {
+      "mesh": "MAD_CHR_UBody_001_M_1001_LODM__rrnode_491",
+      "verticesChanged": 865,
+      "influencesRetargeted": 948,
+      "rule": "Auxiliary influence redirected to strongest existing non-auxiliary joint on the same vertex; duplicate joint weights aggregated without changing total influence."
+    },
+    {
+      "mesh": "MAD_CHR_UBody_001_M_1001_LODM__rrnode_491",
+      "verticesChanged": 0,
+      "influencesRetargeted": 0,
+      "rule": "Auxiliary influence redirected to strongest existing non-auxiliary joint on the same vertex; duplicate joint weights aggregated without changing total influence."
+    },
+    {
+      "mesh": "MAD_CHR_UBody_001_M_1001_LODM__rrnode_491",
+      "verticesChanged": 0,
+      "influencesRetargeted": 0,
+      "rule": "Auxiliary influence redirected to strongest existing non-auxiliary joint on the same vertex; duplicate joint weights aggregated without changing total influence."
+    }
+  ]
+}

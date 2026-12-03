@@ -1,0 +1,368 @@
+{
+  "kind": "world-camera",
+  "schemaVersion": 1,
+  "defaultViewId": "third-person",
+  "binding": {
+    "targetEntityId": "subject",
+    "mountTarget": "vehicle",
+    "subjectOverrides": {
+      "subject": {
+        "views": {
+          "third-person": {
+            "presetId": "humanoid.third-person.turn-follow.third-person"
+          },
+          "first-person": {
+            "presetId": "humanoid.first-person.turn-follow.first-person"
+          },
+          "shoulder": {
+            "presetId": "humanoid.shoulder.turn-follow.shoulder"
+          }
+        }
+      }
+    }
+  },
+  "presets": {
+    "humanoid.third-person": {
+      "kind": "third-person",
+      "values": {
+        "subjectFade": {
+          "enabled": true,
+          "startDistanceMeters": 1.2,
+          "endDistanceMeters": 0.75
+        },
+        "lens": {
+          "nearMeters": 0.08
+        },
+        "position": {
+          "anchor": {
+            "kind": "follow-pivot"
+          },
+          "distanceMeters": 8.8,
+          "subjectTranslationHalfLifeSeconds": 0,
+          "anchorHalfLifeSeconds": 0.09902102579427789,
+          "armHalfLifeSeconds": 0
+        },
+        "orientation": {
+          "initialPitchRadians": 0.35,
+          "pitchLimitsRadians": {
+            "kind": "bounded",
+            "minimumRadians": -1.4835298641951802,
+            "maximumRadians": 1.1
+          },
+          "turnFollow": {
+            "mode": "never"
+          }
+        },
+        "zoom": {
+          "halfLifeSeconds": 0,
+          "range": {
+            "kind": "bounded",
+            "minimumDistanceMeters": 3.2,
+            "maximumDistanceMeters": 12
+          }
+        },
+        "constraints": {
+          "collision": {
+            "armClearanceMeters": 0.04,
+            "pivotClearanceMeters": 0.02
+          },
+          "recovery": {
+            "halfLifeSeconds": 0.13862943611198905,
+            "speedLimit": {
+              "kind": "unlimited"
+            }
+          }
+        }
+      }
+    },
+    "humanoid.first-person": {
+      "kind": "first-person",
+      "values": {
+        "constraints": {
+          "collision": {
+            "enabled": false
+          }
+        },
+        "lens": {
+          "nearMeters": 0.035,
+          "verticalFovDegrees": 72
+        },
+        "position": {
+          "subjectTranslationHalfLifeSeconds": 0,
+          "anchorHalfLifeSeconds": 0,
+          "armHalfLifeSeconds": 0
+        },
+        "orientation": {
+          "pitchLimitsRadians": {
+            "kind": "bounded",
+            "minimumRadians": -1.4835298641951802,
+            "maximumRadians": 1.4
+          },
+          "turnFollow": {
+            "mode": "never"
+          },
+          "rollInheritanceRatio": 0
+        }
+      }
+    },
+    "humanoid.shoulder": {
+      "kind": "shoulder",
+      "values": {
+        "subjectFade": {
+          "enabled": true,
+          "startDistanceMeters": 1.2,
+          "endDistanceMeters": 0.75
+        },
+        "zoom": {
+          "halfLifeSeconds": 0
+        },
+        "lens": {
+          "nearMeters": 0.05
+        },
+        "position": {
+          "anchor": {
+            "kind": "shoulder-eye"
+          },
+          "anchorOffset": {
+            "space": "orbit",
+            "offsetMetersXYZ": [
+              0.48,
+              0.08,
+              0
+            ]
+          },
+          "subjectTranslationHalfLifeSeconds": 0,
+          "anchorHalfLifeSeconds": 0.09902102579427789,
+          "armHalfLifeSeconds": 0
+        },
+        "orientation": {
+          "initialPitchRadians": 0.12,
+          "pitchLimitsRadians": {
+            "kind": "bounded",
+            "minimumRadians": -1.4835298641951802,
+            "maximumRadians": 1.05
+          },
+          "turnFollow": {
+            "mode": "never"
+          }
+        },
+        "constraints": {
+          "collision": {
+            "armClearanceMeters": 0.025
+          },
+          "recovery": {
+            "halfLifeSeconds": 0.13862943611198905,
+            "speedLimit": {
+              "kind": "unlimited"
+            }
+          }
+        },
+        "effects": {
+          "speedDistance": {
+            "enabled": true,
+            "fullEffectSpeedMetersPerSecond": 5.8,
+            "maximumOffsetMeters": 0.3,
+            "extendHalfLifeSeconds": 0,
+            "retractHalfLifeSeconds": 0
+          },
+          "speedFov": {
+            "enabled": true,
+            "fullEffectSpeedMetersPerSecond": 5.8,
+            "maximumOffsetDegrees": 4,
+            "halfLifeSeconds": 0.13862943611198905
+          }
+        }
+      }
+    },
+    "humanoid.third-person.turn-follow.third-person": {
+      "kind": "third-person",
+      "values": {
+        "subjectFade": {
+          "enabled": true,
+          "startDistanceMeters": 1.2,
+          "endDistanceMeters": 0.75
+        },
+        "lens": {
+          "nearMeters": 0.08
+        },
+        "position": {
+          "anchor": {
+            "kind": "follow-pivot"
+          },
+          "distanceMeters": 8.8,
+          "subjectTranslationHalfLifeSeconds": 0,
+          "anchorHalfLifeSeconds": 0.09902102579427789,
+          "armHalfLifeSeconds": 0
+        },
+        "orientation": {
+          "initialPitchRadians": 0.35,
+          "pitchLimitsRadians": {
+            "kind": "bounded",
+            "minimumRadians": -1.4835298641951802,
+            "maximumRadians": 1.1
+          },
+          "turnFollow": {
+            "mode": "never"
+          }
+        },
+        "zoom": {
+          "halfLifeSeconds": 0,
+          "range": {
+            "kind": "bounded",
+            "minimumDistanceMeters": 3.2,
+            "maximumDistanceMeters": 12
+          }
+        },
+        "constraints": {
+          "collision": {
+            "armClearanceMeters": 0.04,
+            "pivotClearanceMeters": 0.02
+          },
+          "recovery": {
+            "halfLifeSeconds": 0.13862943611198905,
+            "speedLimit": {
+              "kind": "unlimited"
+            }
+          }
+        }
+      }
+    },
+    "humanoid.first-person.turn-follow.first-person": {
+      "kind": "first-person",
+      "values": {
+        "constraints": {
+          "collision": {
+            "enabled": false
+          }
+        },
+        "lens": {
+          "nearMeters": 0.035,
+          "verticalFovDegrees": 72
+        },
+        "position": {
+          "subjectTranslationHalfLifeSeconds": 0,
+          "anchorHalfLifeSeconds": 0,
+          "armHalfLifeSeconds": 0
+        },
+        "orientation": {
+          "pitchLimitsRadians": {
+            "kind": "bounded",
+            "minimumRadians": -1.4835298641951802,
+            "maximumRadians": 1.4
+          },
+          "turnFollow": {
+            "mode": "never"
+          },
+          "rollInheritanceRatio": 0
+        }
+      }
+    },
+    "humanoid.shoulder.turn-follow.shoulder": {
+      "kind": "shoulder",
+      "values": {
+        "subjectFade": {
+          "enabled": true,
+          "startDistanceMeters": 1.2,
+          "endDistanceMeters": 0.75
+        },
+        "zoom": {
+          "halfLifeSeconds": 0
+        },
+        "lens": {
+          "nearMeters": 0.05
+        },
+        "position": {
+          "anchor": {
+            "kind": "shoulder-eye"
+          },
+          "anchorOffset": {
+            "space": "orbit",
+            "offsetMetersXYZ": [
+              0.48,
+              0.08,
+              0
+            ]
+          },
+          "subjectTranslationHalfLifeSeconds": 0,
+          "anchorHalfLifeSeconds": 0.09902102579427789,
+          "armHalfLifeSeconds": 0
+        },
+        "orientation": {
+          "initialPitchRadians": 0.12,
+          "pitchLimitsRadians": {
+            "kind": "bounded",
+            "minimumRadians": -1.4835298641951802,
+            "maximumRadians": 1.05
+          },
+          "turnFollow": {
+            "mode": "never"
+          }
+        },
+        "constraints": {
+          "collision": {
+            "armClearanceMeters": 0.025
+          },
+          "recovery": {
+            "halfLifeSeconds": 0.13862943611198905,
+            "speedLimit": {
+              "kind": "unlimited"
+            }
+          }
+        },
+        "effects": {
+          "speedDistance": {
+            "enabled": true,
+            "fullEffectSpeedMetersPerSecond": 5.8,
+            "maximumOffsetMeters": 0.3,
+            "extendHalfLifeSeconds": 0,
+            "retractHalfLifeSeconds": 0
+          },
+          "speedFov": {
+            "enabled": true,
+            "fullEffectSpeedMetersPerSecond": 5.8,
+            "maximumOffsetDegrees": 4,
+            "halfLifeSeconds": 0.13862943611198905
+          }
+        }
+      }
+    }
+  },
+  "activation": "immediate",
+  "input": {
+    "orbitRateRadiansPerSecond": 1.2,
+    "orbitPitchRateRadiansPerSecond": 1,
+    "cycleViewIds": []
+  },
+  "views": {
+    "third-person": {
+      "kind": "third-person",
+      "overrides": {
+        "orientation": {
+          "turnFollow": {
+            "mode": "never"
+          }
+        }
+      }
+    },
+    "first-person": {
+      "kind": "first-person",
+      "overrides": {
+        "orientation": {
+          "turnFollow": {
+            "mode": "never"
+          }
+        }
+      }
+    },
+    "shoulder": {
+      "kind": "shoulder",
+      "overrides": {
+        "orientation": {
+          "turnFollow": {
+            "mode": "never"
+          }
+        }
+      }
+    }
+  }
+}

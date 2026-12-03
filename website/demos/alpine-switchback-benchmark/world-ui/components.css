@@ -1,0 +1,285 @@
+/* ui/styles.css */
+:host {
+  font-family:
+    Inter,
+    "Microsoft YaHei",
+    system-ui,
+    sans-serif;
+  color: #f5f5f5;
+}
+* {
+  box-sizing: border-box;
+}
+.zing {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--zing-width,1280px);
+  height: var(--zing-height,720px);
+  transform: scale(var(--zing-inverse,1));
+  transform-origin: top left;
+  pointer-events: none;
+  font-size: 14px;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+  --accent:#afd7fb;
+  --edge:16px;
+}
+.objective {
+  position: absolute;
+  top: var(--edge);
+  left: 50%;
+  transform: translateX(-50%);
+  height: 36px;
+  max-width: min(440px, calc(100% - 24px));
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 16px;
+  background: rgba(0, 0, 0, .68);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.objective-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.objective b {
+  color: var(--accent);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.target-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+.statusbar {
+  position: absolute;
+  bottom: var(--edge);
+  left: var(--edge);
+  right: var(--edge);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, .68);
+  height: 48px;
+}
+.readings {
+  display: flex;
+  gap: 12px;
+  flex: none;
+  padding-left: 4px;
+}
+.reading {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  white-space: nowrap;
+}
+.reading b {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  min-width: 24px;
+  text-align: right;
+}
+.reading small {
+  font-size: 12px;
+  line-height: 16px;
+  color: #d9d9d9;
+}
+.actions {
+  min-width: 0;
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  pointer-events: auto;
+}
+.actions::-webkit-scrollbar {
+  display: none;
+}
+button {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 6px 6px 6px 8px;
+  background: #1f1f1f;
+  color: #f5f5f5;
+  border: 0;
+  border-radius: 16px;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 180ms;
+}
+button:hover {
+  background: #2e2e2e;
+}
+button:active {
+  opacity: .88;
+}
+button:focus-visible,
+summary:focus-visible,
+.info-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+button:disabled {
+  opacity: .5;
+  cursor: default;
+}
+kbd {
+  height: 20px;
+  min-width: 20px;
+  text-align: center;
+  padding: 0 4px;
+  background: #2e2e2e;
+  border-radius: 6px;
+  font: 500 12px/20px system-ui;
+}
+.sidebar {
+  position: absolute;
+  top: 0;
+  left: calc(100% + 12px);
+  width: 192px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  pointer-events: auto;
+}
+.side-heading {
+  height: 48px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 8px;
+}
+.mountain-mark {
+  font-size: 32px;
+  line-height: 32px;
+  color: var(--accent);
+}
+.side-heading strong {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+}
+.side-heading small {
+  display: block;
+  font-size: 12px;
+  line-height: 16px;
+  color: #a6a6a6;
+}
+.info-card {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #444 transparent;
+  min-height: 0;
+  flex: 1;
+  border-radius: 16px;
+  padding: 8px;
+  background: #1f1f1f;
+  font-size: 12px;
+  line-height: 16px;
+}
+.info-card section,
+.info-card details {
+  padding: 8px 4px 12px;
+  border-bottom: 1px solid #363636;
+  margin-bottom: 12px;
+}
+.info-card section:last-child {
+  border: 0;
+  margin: 0;
+}
+.info-card h2,
+summary {
+  font-size: 12px;
+  font-weight: 600;
+  margin: 0 0 8px;
+  line-height: 16px;
+}
+.info-card p {
+  margin: 8px 0 0;
+  color: #bdbdbd;
+  overflow-wrap: anywhere;
+}
+summary {
+  cursor: pointer;
+  pointer-events: auto;
+  color: #f5f5f5;
+}
+dl {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+dt {
+  color: #a6a6a6;
+}
+dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 600;
+}
+dd,
+.nearby {
+  color: #f5f5f5;
+}
+.nearby {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.native-hints {
+  font-size: 11px;
+  color: #999 !important;
+}
+.quiet p {
+  color: #999;
+}
+@media (max-width: 996px) {
+  .zing {
+    --edge:12px;
+  }
+  .statusbar {
+    gap: 16px;
+  }
+  .objective {
+    font-size: 12px;
+    gap: 8px;
+  }
+  .readings {
+    gap: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+[data-world-ui-layout-boundary] {
+  overflow: visible !important;
+}

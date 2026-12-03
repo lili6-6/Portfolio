@@ -1,0 +1,593 @@
+{
+  "supportedModes": [
+    "hover",
+    "motorcycle",
+    "plane",
+    "skateboard",
+    "ski",
+    "sled"
+  ],
+  "profiles": {
+    "bike": {
+      "mode": "motorcycle",
+      "sourceStateMachine": "状态机/载具联动/自行车/参考行走骑乘状态机.json",
+      "idle": "rr-capra-native-idle:ID07_PS00_male_NAV_STAND",
+      "tricks": [
+        {
+          "actionId": "bike.superman",
+          "label": "Superman 超人",
+          "keys": [
+            "KeyQ"
+          ],
+          "stateId": "rr-capra-native-superman:ID07_PS00_male_AIR_UNGRAB_SUPERMAN_INTRO",
+          "durationSeconds": 1.5,
+          "holdSeconds": 1.499,
+          "sourceId": "000001C44DB53A84"
+        },
+        {
+          "actionId": "bike.tuck",
+          "label": "Tuck 双手脱把",
+          "keys": [
+            "KeyE"
+          ],
+          "stateId": "rr-capra-native-tuck:ID07_PS00_male_AIR_UNGRAB_TUCK_NOHAND_INTRO",
+          "durationSeconds": 1.5,
+          "holdSeconds": 1.499,
+          "sourceId": "000001C44DB69798"
+        },
+        {
+          "actionId": "bike.cancan",
+          "label": "Can-can 左跨腿",
+          "keys": [
+            "KeyZ"
+          ],
+          "stateId": "rr-capra-native-cancan:ID07_PS00_male_AIR_UNGRAB_CANCAN_L_INTRO",
+          "durationSeconds": 0.6666666865348816,
+          "holdSeconds": 0.6656666865348816,
+          "sourceId": "000001C73F38CEE0"
+        },
+        {
+          "actionId": "bike.nohand",
+          "label": "Suicide 双手展开",
+          "keys": [
+            "KeyX"
+          ],
+          "stateId": "rr-capra-native-nohand:ID07_PS00_male_AIR_UNGRAB_SUICIDE_NOHAND_INTRO",
+          "durationSeconds": 0.5666666626930237,
+          "holdSeconds": 0.5656666626930237,
+          "sourceId": "000001C44DB665DA"
+        }
+      ],
+      "move": "rr-capra-native-move:ID07_PS00_male_NAV_PEDAL_SLOW",
+      "jumpCycle": {
+        "takeoff": "rr-capra-native-takeoff:ID07_PS00_male_NAV_BUNNYHOP",
+        "air": "rr-capra-native-air:ID07_PS00_male_AIR_AIR_01",
+        "landing": "rr-capra-native-landing:ID07_PS00_NAV_LANDING_P01",
+        "takeoffSeconds": 0.3333333432674408,
+        "landingSeconds": 0.5
+      },
+      "entering": {
+        "left": "rr-capra-native-enter:bike-mount-normalized-f"
+      },
+      "exiting": {
+        "left": "rr-capra-native-exit:bike-dismount-normalized-f"
+      }
+    },
+    "skateboard": {
+      "mode": "skateboard",
+      "sourceStateMachine": "状态机/载具联动/滑板/参考行走骑乘状态机.json",
+      "idle": "rr-skateboard-slow:ID09_PS00_NAV_SLOW_FWD",
+      "tricks": [
+        {
+          "actionId": "skateboard.indy",
+          "label": "Indy 抓板",
+          "keys": [
+            "KeyQ"
+          ],
+          "stateId": "rr-skateboard-indy:ID09_PS00_AIR_GRAB_INDY_FULL",
+          "durationSeconds": 0.7666666507720947,
+          "holdSeconds": 0.38333332538604736,
+          "sourceId": "000001FCD7F27485"
+        },
+        {
+          "actionId": "skateboard.melon",
+          "label": "Melon 抓板",
+          "keys": [
+            "KeyE"
+          ],
+          "stateId": "rr-skateboard-melon:ID09_PS00_GRAB_MELON_FULL",
+          "durationSeconds": 0.7333333492279053,
+          "holdSeconds": 0.36666667461395264,
+          "sourceId": "000001FCD7F2DBCC"
+        },
+        {
+          "actionId": "skateboard.nosegrab",
+          "label": "Nosegrab 抓板头",
+          "keys": [
+            "KeyZ"
+          ],
+          "stateId": "rr-skateboard-nosegrab:ID09_PS00_GRAB_NOSEGRAB_FULL",
+          "durationSeconds": 0.7666666507720947,
+          "holdSeconds": 0.38333332538604736,
+          "sourceId": "000001FCD7F30AC9"
+        },
+        {
+          "actionId": "skateboard.tailgrab",
+          "label": "Tailgrab 抓板尾",
+          "keys": [
+            "KeyX"
+          ],
+          "stateId": "rr-skateboard-tailgrab:ID09_PS00_AIR_GRAB_TAILGRAB_FULL",
+          "durationSeconds": 0.800000011920929,
+          "holdSeconds": 0.4000000059604645,
+          "sourceId": "000001FCD7F313CB"
+        }
+      ],
+      "move": "rr-skateboard-move:ID09_PS00_NAV_MED_FWD",
+      "entering": {
+        "right": "rr-skateboard-entering:RR_SKATEBOARD_ENTERING"
+      },
+      "exiting": {
+        "right": "rr-skateboard-exiting:RR_SKATEBOARD_EXITING"
+      },
+      "locomotion": {
+        "idle": "rr-skateboard-slow:ID09_PS00_NAV_SLOW_FWD",
+        "coast": "rr-skateboard-move:ID09_PS00_NAV_MED_FWD",
+        "push": "rr-skateboard-push:ID09_PS00_NAV_MED_FWD_PUSH",
+        "pushFast": "rr-skateboard-push-fast:ID09_PS00_NAV_MED_FWD_PUSH_FAST",
+        "brake": "rr-skateboard-footbrake:ID09_PS00_NAV_FOOTBRAKE_TO_IDLE",
+        "pushDurationSeconds": 3.5999999046325684,
+        "pushFastDurationSeconds": 3.700000047683716,
+        "speedDeadzoneMetersPerSecond": 0.15,
+        "inputDeadzone": 0.05,
+        "brakeDecelerationMetersPerSecondSquared": 2,
+        "brakePoseSeconds": 0,
+        "note": "Forward push plays source forward; reverse propulsion samples the same paired source backward at signed rate -1, not a claimed native backward clip. Brake samples the source contact pose and does not play its dismount tail."
+      },
+      "flight": {
+        "takeoff": "rr-skateboard-takeoff:ID09_PS00_OLLIE_HIGH_TO_AIR",
+        "air": "rr-skateboard-air:ID09_PS00_male_AIR",
+        "landing": "rr-skateboard-landing:ID09_PS00_LANDING_TO_FWD_P01_01",
+        "takeoffDurationSeconds": 0.6666666865348816,
+        "airDurationSeconds": 2.5,
+        "landingDurationSeconds": 0.6000000238418579
+      }
+    },
+    "snowboard": {
+      "mode": "ski",
+      "sourceStateMachine": "状态机/载具联动/单板滑雪/参考行走骑乘状态机.json",
+      "idle": "rr-snowboard-idle:ID00_PS00_male_STAND_IDLE",
+      "move": "rr-snowboard-move:ID00_PS00_male_NAV_MED_FWD",
+      "transitionGap": "No proven side-aware full entering/exiting action in this selected character source; no mapping or duration invented.",
+      "tricks": [
+        {
+          "actionId": "snowboard.indy",
+          "label": "Indy 抓板",
+          "keys": [
+            "KeyQ"
+          ],
+          "stateId": "rr-snowboard-indy:ID00_PS00_male_GRAB_INDY",
+          "durationSeconds": 2.3333332538604736,
+          "holdSeconds": 1.1666666269302368,
+          "sourceId": "000000673E39D695"
+        },
+        {
+          "actionId": "snowboard.melon",
+          "label": "Melon 抓板",
+          "keys": [
+            "KeyE"
+          ],
+          "stateId": "rr-snowboard-melon:ID00_PS00_male_GRAB_MELON",
+          "durationSeconds": 2.3333332538604736,
+          "holdSeconds": 1.1666666269302368,
+          "sourceId": "000000673E39D698"
+        },
+        {
+          "actionId": "snowboard.nosegrab",
+          "label": "Nosegrab 抓板头",
+          "keys": [
+            "KeyZ"
+          ],
+          "stateId": "rr-snowboard-nosegrab:ID00_PS00_male_GRAB_NOSEGRAB",
+          "durationSeconds": 2.3333332538604736,
+          "holdSeconds": 1.1666666269302368,
+          "sourceId": "00000078238CDFE5"
+        },
+        {
+          "actionId": "snowboard.tailgrab",
+          "label": "Tailgrab 抓板尾",
+          "keys": [
+            "KeyX"
+          ],
+          "stateId": "rr-snowboard-tailgrab:ID00_PS00_male_GRAB_TAILGRAB",
+          "durationSeconds": 2.3333332538604736,
+          "holdSeconds": 1.1666666269302368,
+          "sourceId": "00000078238CDFD9"
+        }
+      ]
+    },
+    "ski": {
+      "mode": "ski",
+      "sourceStateMachine": "状态机/载具联动/双板滑雪/参考行走骑乘状态机.json",
+      "idle": "rr-ski-idle:ID01_PS05_male_DH_STAND_IDLE",
+      "move": "rr-ski-move:ID01_PS10_male_STREET_NAV_MED_FWD",
+      "transitionGap": "No proven side-aware full entering/exiting action in this selected character source; no mapping or duration invented.",
+      "tricks": [
+        {
+          "actionId": "ski.safety",
+          "label": "Safety 抓板",
+          "keys": [
+            "KeyQ"
+          ],
+          "stateId": "rr-ski-safety:ID01_PS00_male_GRAB_SAFETY",
+          "durationSeconds": 2.200000047683716,
+          "holdSeconds": 1.100000023841858,
+          "sourceId": "00000078DA2127EE"
+        },
+        {
+          "actionId": "ski.mute",
+          "label": "Mute 抓板",
+          "keys": [
+            "KeyE"
+          ],
+          "stateId": "rr-ski-mute:ID01_PS00_male_GRAB_MUTE",
+          "durationSeconds": 2.3333332538604736,
+          "holdSeconds": 1.1666666269302368,
+          "sourceId": "00000078DA2127FA"
+        },
+        {
+          "actionId": "ski.tail",
+          "label": "Tail 抓板尾",
+          "keys": [
+            "KeyZ"
+          ],
+          "stateId": "rr-ski-tail:ID01_PS00_male_GRAB_TAIL",
+          "durationSeconds": 2.1666667461395264,
+          "holdSeconds": 1.0833333730697632,
+          "sourceId": "00000078DA212812"
+        },
+        {
+          "actionId": "ski.doubletail",
+          "label": "Double Tail 双手抓板尾",
+          "keys": [
+            "KeyX"
+          ],
+          "stateId": "rr-ski-doubletail:ID01_PS00_male_DOUBLEGRAB_DOUBLETAIL",
+          "durationSeconds": 2.6666667461395264,
+          "holdSeconds": 1.3333333730697632,
+          "sourceId": "000001C7F36C53A6"
+        }
+      ],
+      "skiControls": {
+        "start": "rr-ski-start:ID01_PS05_male_DH_STAND_TO_START",
+        "left": "rr-ski-left:ID01_PS10_male_STREET_NAV_MED_LEFT_01",
+        "right": "rr-ski-right:ID01_PS10_male_STREET_NAV_MED_RIGHT_01",
+        "startSeconds": 3.133333444595337,
+        "movementThreshold": 0.05,
+        "turnThreshold": 0.15
+      },
+      "skiJump": {
+        "takeoff": "rr-ski-takeoff:ID01_PS10_male_STREET_OLLIE_HIGH_TO_AIR_v01",
+        "air": "rr-ski-air:ID01_PS10_male_STREET_AIR_v00",
+        "landing": "rr-ski-landing:ID01_PS10_male_STREET_LANDING_TO_FWD_MED_P01_01_v00",
+        "takeoffSeconds": 0.6000000238418579,
+        "landingSeconds": 0.9333333373069763
+      }
+    },
+    "snowskate": {
+      "mode": "sled",
+      "sourceStateMachine": "状态机/载具联动/雪地滑板/参考行走骑乘状态机.json",
+      "idle": "rr-snowskate-idle:ID00_PS05_male_STAND_IDLE",
+      "move": "rr-snowskate-move:ID00_PS05_male_NAV_MED_FWD",
+      "tricks": [],
+      "snowJump": {
+        "takeoff": "rr-snowskate-takeoff:ID00_PS05_male_NAV_FWD_TO_OLLIE",
+        "landing": "rr-snowskate-landing:ID00_PS05_male_STREET_AIR_TO_LAND",
+        "takeoffSeconds": 0.4000000059604645,
+        "landingSeconds": 0.5
+      },
+      "entering": {
+        "left": "rr-snowskate-enter:worldkit.snowskate.enter",
+        "right": "rr-snowskate-enter:worldkit.snowskate.enter"
+      },
+      "enteringSeconds": 4.899999952316284,
+      "exiting": {
+        "left": "rr-snowskate-exit:worldkit.snowskate.exit",
+        "right": "rr-snowskate-exit:worldkit.snowskate.exit"
+      },
+      "exitingSeconds": 6.266666507720948
+    },
+    "hoverboard": {
+      "mode": "hover",
+      "sourceStateMachine": "状态机/载具联动/悬浮板/参考行走骑乘状态机.json",
+      "idle": "rr-hoverboard-idle:ID00_PS06_male_STAND_IDLE",
+      "tricks": [
+        {
+          "actionId": "hoverboard.guitarleft",
+          "label": "空中吉他左旋",
+          "keys": [
+            "KeyZ"
+          ],
+          "stateId": "rr-hoverboard-guitarleft:ID00_PS06_male_HOVERBOARD_GRAB_AIRGUITAR_SPINLEFT",
+          "durationSeconds": 2.5,
+          "holdSeconds": 1.25,
+          "sourceId": "000001F814703449"
+        },
+        {
+          "actionId": "hoverboard.guitarright",
+          "label": "空中吉他右旋",
+          "keys": [
+            "KeyX"
+          ],
+          "stateId": "rr-hoverboard-guitarright:ID00_PS06_male_HOVERBOARD_GRAB_AIRGUITAR_SPINRIGHT",
+          "durationSeconds": 2.5,
+          "holdSeconds": 1.25,
+          "sourceId": "000001F7FB6F33F4"
+        }
+      ],
+      "entering": {
+        "left": "rr-hoverboard-entering:RR_HOVERBOARD_ENTERING"
+      },
+      "exiting": {
+        "left": "rr-hoverboard-exiting:RR_HOVERBOARD_EXITING"
+      }
+    },
+    "rocket-wing": {
+      "mode": "plane",
+      "sourceStateMachine": "状态机/载具联动/火箭翼/参考行走骑乘状态机.json",
+      "idle": "rr-rocketwing-idle:ID02_PS01_male_wait",
+      "poweredWing": {
+        "idle": "rr-rocketwing-idle:ID02_PS01_male_wait",
+        "boost": "rr-rocketwing-boost:ID02_PS01_male_boost",
+        "brake": "rr-rocketwing-brake:ID02_PS01_male_brake",
+        "left": "rr-rocketwing-left:ID02_PS01_male_NW",
+        "right": "rr-rocketwing-right:ID02_PS01_male_NE",
+        "pitchDown": "rr-rocketwing-pitchDown:ID02_PS01_male_brake_DOWN",
+        "pitchUp": "rr-rocketwing-pitchUp:ID02_PS01_male_brake_UP",
+        "ground": "rr-rocketwing-ground:ID02_PS01_male_STAND_IDLE",
+        "launch": "rr-rocketwing-launch:ID02_PS01_male_START_JUMP_FRONTLEFT"
+      },
+      "entering": {
+        "left": "rr-rocketwing-entering:RR_ROCKETWING_ENTERING",
+        "right": "rr-rocketwing-entering:RR_ROCKETWING_ENTERING"
+      },
+      "exiting": {
+        "left": "rr-rocketwing-exiting:RR_ROCKETWING_EXITING",
+        "right": "rr-rocketwing-exiting:RR_ROCKETWING_EXITING"
+      },
+      "transitionSeconds": 3.6,
+      "transitionProvenance": "Locally authored threaded-arm and harness action; no native gear-change clip was supplied.",
+      "launchSeconds": 1.6666666269302368,
+      "readySpeedMetersPerSecond": 0.12,
+      "launchProvenance": "Native START_JUMP_FRONTLEFT starts on W while still grounded; reverse sampling settles after stopping. Paired vertical clearance ramps smoothly over .65s.",
+      "aerialTricks": [
+        {
+          "id": "leftRoll",
+          "code": "KeyQ",
+          "label": "左滚转360°",
+          "stateId": "rr-rocketwing-leftRoll:RR_ROCKETWING_LEFTROLL_V2",
+          "seconds": 2.1
+        },
+        {
+          "id": "rightRoll",
+          "code": "KeyE",
+          "label": "右滚转360°",
+          "stateId": "rr-rocketwing-rightRoll:RR_ROCKETWING_RIGHTROLL_V2",
+          "seconds": 2.1
+        },
+        {
+          "id": "frontFlip",
+          "code": "KeyZ",
+          "label": "前空翻360°",
+          "stateId": "rr-rocketwing-frontFlip:RR_ROCKETWING_FRONTFLIP_V2",
+          "seconds": 2.1
+        },
+        {
+          "id": "backFlip",
+          "code": "KeyX",
+          "label": "后空翻360°",
+          "stateId": "rr-rocketwing-backFlip:RR_ROCKETWING_BACKFLIP_V2",
+          "seconds": 2.1
+        }
+      ],
+      "trickProvenance": "Original PS01 rocketwing complete body poses plus locally authored synchronized 360-degree spins, common pivot with seat/root translation compensation. No claim of native complete stunt clips."
+    },
+    "paraglider": {
+      "mode": "plane",
+      "sourceStateMachine": "状态机/载具联动/滑翔伞/参考行走骑乘状态机.json",
+      "idle": "rr-paraglider-idle:ID03_PS00_male_WAIT",
+      "transitionGap": "No mounting/dismounting source clips; ordinary approach and installed seat fallback, no authored transition point.",
+      "sourceControls": {
+        "idle": "rr-paraglider-idle:ID03_PS00_male_WAIT",
+        "left": "rr-paraglider-left:ID03_PS00_male_TURNL",
+        "right": "rr-paraglider-right:ID03_PS00_male_TURNR",
+        "brake": "rr-paraglider-brake:ID03_PS00_male_FLARE",
+        "accelerate": "rr-paraglider-accelerate:ID03_PS00_male_UNFLARE",
+        "landing": "rr-paraglider-landing:ID03_PS00_male_LANDING_SHORT",
+        "takeoff": "rr-paraglider-takeoff:ID03_PS00_male_TAKEOFF"
+      },
+      "takeoff": {
+        "durationSeconds": 2.5,
+        "groundRunupPoseSeconds": 0.5,
+        "sourceId": "00000078CB95F9C9",
+        "trigger": "grounded stand/runup follows W; actual airborne departure advances the remaining source takeoff once, then flight idle; landing resets through normal lifecycle"
+      }
+    },
+    "dirtbike": {
+      "mode": "motorcycle",
+      "idle": "rr-dirtbike-idle:ID14_PS00_BASE_POSE",
+      "move": "rr-dirtbike-move:ID14_PS00_BASE_GAZ",
+      "tricks": [
+        {
+          "actionId": "dirtbike.nohand",
+          "label": "双手脱把",
+          "keys": [
+            "KeyQ"
+          ],
+          "stateId": "rr-dirtbike-nohand:ID14_PS00_AIR_GRAB_NOHANDER",
+          "durationSeconds": 5.833333492279053,
+          "holdSeconds": 2.9166667461395264,
+          "sourceId": "00000233DE0B32A8"
+        },
+        {
+          "actionId": "dirtbike.cordova",
+          "label": "Cordova",
+          "keys": [
+            "KeyE"
+          ],
+          "stateId": "rr-dirtbike-cordova:ID14_PS00_AIR_GRAB_CORDOVA",
+          "durationSeconds": 5,
+          "holdSeconds": 2.5,
+          "sourceId": "00000233DE0A44F6"
+        },
+        {
+          "actionId": "dirtbike.nacnac",
+          "label": "Nac-nac",
+          "keys": [
+            "KeyZ"
+          ],
+          "stateId": "rr-dirtbike-nacnac:ID14_PS00_AIR_GRAB_NACNAC_L",
+          "durationSeconds": 3.6666667461395264,
+          "holdSeconds": 1.8333333730697632,
+          "sourceId": "00000233DE09B090"
+        },
+        {
+          "actionId": "dirtbike.cancan",
+          "label": "Can-can",
+          "keys": [
+            "KeyX"
+          ],
+          "stateId": "rr-dirtbike-cancan:ID14_PS00_AIR_GRAB_CANCAN_L",
+          "durationSeconds": 3.6666667461395264,
+          "holdSeconds": 1.8333333730697632,
+          "sourceId": "00000233DE0BF95D"
+        }
+      ],
+      "jumpCycle": {
+        "takeoff": "rr-dirtbike-takeoff:ID14_PS00_BUNNY_BASE",
+        "air": "rr-dirtbike-air:ID14_PS00_AIR_SMALL_01",
+        "landing": "rr-dirtbike-landing:ID14_PS00_LANDING_SPEED",
+        "takeoffSeconds": 0.35,
+        "landingSeconds": 1.3333333730697632
+      },
+      "groundControls": {
+        "steeringState": "rr-dirtbike-turn:ID14_PS00_STEERING_STAND",
+        "steeringSeconds": 1.6666666269302368,
+        "brakeState": "rr-dirtbike-brake:ID14_PS00_BASE_BRAKE",
+        "brakeSeconds": 1.6666666269302368,
+        "smoothingSeconds": 0.16,
+        "maximumSteeringPoseRatio": 0.35,
+        "throttleSeconds": 1.6666666269302368,
+        "steeringPoseBySpeed": [
+          [
+            0,
+            0.35
+          ],
+          [
+            4,
+            0.3
+          ],
+          [
+            8,
+            0.1
+          ],
+          [
+            14,
+            0.035
+          ]
+        ]
+      },
+      "entering": {
+        "left": "rr-capra-native-enter:bike-mount-normalized-f"
+      },
+      "exiting": {
+        "left": "rr-capra-native-exit:bike-dismount-normalized-f"
+      }
+    },
+    "snowmobile": {
+      "mode": "sled",
+      "sourceStateMachine": "SnowMobile_STATE / SMo_Ground / SMo_Air / SMo_Landing",
+      "tricks": [
+        {
+          "actionId": "snowmobile.cliffhanger",
+          "label": "Cliffhanger",
+          "keys": [
+            "KeyQ"
+          ],
+          "stateId": "rr-snowmobile-cliffhanger:ID08_PS01_male_CLIFFHANGER",
+          "durationSeconds": 4,
+          "holdSeconds": 2,
+          "sourceId": "000001DF37F66558"
+        },
+        {
+          "actionId": "snowmobile.shaolin",
+          "label": "Shaolin",
+          "keys": [
+            "KeyE"
+          ],
+          "stateId": "rr-snowmobile-shaolin:ID08_PS01_male_SHAOLIN",
+          "durationSeconds": 4,
+          "holdSeconds": 2,
+          "sourceId": "000001DF37F66612"
+        },
+        {
+          "actionId": "snowmobile.superman",
+          "label": "Superman",
+          "keys": [
+            "KeyZ"
+          ],
+          "stateId": "rr-snowmobile-superman:ID08_PS01_male_SUPERMAN_LONG",
+          "durationSeconds": 2.5,
+          "holdSeconds": 1.25,
+          "sourceId": "000001EF14EE6A1D"
+        },
+        {
+          "actionId": "snowmobile.cancan",
+          "label": "Can-can",
+          "keys": [
+            "KeyX"
+          ],
+          "stateId": "rr-snowmobile-cancan:ID08_PS01_male_CANCAN",
+          "durationSeconds": 4,
+          "holdSeconds": 2,
+          "sourceId": "000001EF1751ECDF"
+        }
+      ],
+      "vehicleControls": {
+        "movementThreshold": 0.15,
+        "turnThreshold": 0.15,
+        "left": "rr-snowmobile-left:ID08_PS00_male_TURNL",
+        "reverse": "rr-snowmobile-reverse:ID08_PS00_male_REVERSE",
+        "reverseLeft": "rr-snowmobile-reverseLeft:ID08_PS00_male_REVERSE_TURNL",
+        "reverseRight": "rr-snowmobile-reverseRight:ID08_PS00_male_REVERSE_TURNR",
+        "boost": "rr-snowmobile-boost:ID08_PS00_male_SPEED",
+        "right": "rr-snowmobile-right:RR_SNOWMOBILE_DERIVED_TURNR",
+        "braking": "rr-snowmobile-move:ID08_PS00_male_RIDE",
+        "smoothingSeconds": 0.16,
+        "reverseSpeedThreshold": 0.2
+      },
+      "idle": "rr-snowmobile-idle:ID08_PS00_male_ONSPOT",
+      "move": "rr-snowmobile-move:ID08_PS00_male_RIDE",
+      "jumpCycle": {
+        "takeoff": "rr-snowmobile-takeoff:ID08_PS01_male_AIR_OLLIE_02",
+        "air": "rr-snowmobile-air:ID08_PS00_male_AIR_LONG",
+        "landing": "rr-snowmobile-landing:ID08_PS00_male_LANDING",
+        "takeoffSeconds": 1,
+        "landingSeconds": 0.8999999761581421,
+        "minimumAirSeconds": 0.1
+      },
+      "entering": {
+        "left": "rr-snowmobile-entering:RR_SNOWMOBILE_SHARED_ENTERING"
+      },
+      "exiting": {
+        "left": "rr-snowmobile-exiting:RR_SNOWMOBILE_SHARED_EXITING"
+      },
+      "phaseSeconds": {
+        "entering": 5,
+        "exiting": 3.700000047683716
+      },
+      "transitionProvenance": "Derived from same-rig complete shared Capra mount/dismount; neutral registration, snowmobile trajectory/contact adaptation and 0.3s mounted endpoint montage. Not a native snowmobile transition."
+    }
+  },
+  "defaultPolicy": "No implicit profile; unknown/unbound profile uses shared generic rider or seat alignment. Per-target posture acceptance pending."
+}

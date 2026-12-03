@@ -1,0 +1,192 @@
+[
+  {
+    "source_id": "000001B50962B138",
+    "name": "ID05_PS99_male_JOGG",
+    "label": "慢跑",
+    "duration": 1.7333333492279053,
+    "human_glb": "人物/共享人物_001/动画/基础人物动画/基础控制动画/jogging.glb",
+    "vehicle_glb": null,
+    "position_track": null,
+    "contact_glb": null,
+    "role": "jogging",
+    "loop": true,
+    "reference_authored": false,
+    "source_time_range": [
+      0,
+      1.7333333492279053
+    ],
+    "semantic_status": "native_clip_role_selected_for_web",
+    "sha256": "9bba8ef80f516df7de5155061d132953016672bb25a0d950a9a11e6f38ec83fa"
+  },
+  {
+    "source_id": "000001CD10D6B47D",
+    "name": "ID05_PS99_male_RUN",
+    "label": "跑步",
+    "duration": 1.2999999523162842,
+    "human_glb": "人物/共享人物_001/动画/基础人物动画/基础控制动画/running.glb",
+    "vehicle_glb": null,
+    "position_track": null,
+    "contact_glb": null,
+    "role": "running",
+    "loop": true,
+    "reference_authored": false,
+    "source_time_range": [
+      0,
+      1.2999999523162842
+    ],
+    "semantic_status": "native_clip_role_selected_for_web",
+    "sha256": "17dad901a0a752382121142b2212a0370d7b68d4fff7f858848814c7ffeffa17"
+  },
+  {
+    "source_id": "000001D922609E9B",
+    "name": "ID05_PS00_male_FALL",
+    "label": "下落姿势",
+    "duration": 1.9666666984558105,
+    "human_glb": "人物/共享人物_001/动画/基础人物动画/基础控制动画/falling.glb",
+    "vehicle_glb": null,
+    "position_track": null,
+    "contact_glb": null,
+    "role": "falling",
+    "loop": true,
+    "reference_authored": false,
+    "source_time_range": [
+      0,
+      1.9666666984558105
+    ],
+    "semantic_status": "native_clip_role_selected_for_web",
+    "sha256": "01c4bf29fc2f1853f57e8acb90e0ae21efd70c2ffc59fd226074533c437f5d60"
+  },
+  {
+    "source_id": "000001DEEEA05D09",
+    "name": "ID05_PS99_male_LANDING_02",
+    "label": "落地恢复",
+    "duration": 2.5333333015441895,
+    "human_glb": "人物/共享人物_001/动画/基础人物动画/基础控制动画/landing.glb",
+    "vehicle_glb": null,
+    "position_track": null,
+    "contact_glb": null,
+    "role": "landing",
+    "loop": false,
+    "reference_authored": false,
+    "source_time_range": [
+      0,
+      2.5333333015441895
+    ],
+    "semantic_status": "native_clip_role_selected_for_web",
+    "sha256": "bcf2801761777aef31ecd670818c6c8d5edf30de2c91b2238adc6f9480bd2be3"
+  },
+  {
+    "source_id": "000001CD10D6F097",
+    "name": "ID05_PS99_male_RUN_UP",
+    "label": "上坡跑步",
+    "duration": 2.2666666507720947,
+    "human_glb": "人物/共享人物_001/动画/基础人物动画/基础控制动画/running_uphill.glb",
+    "vehicle_glb": null,
+    "position_track": null,
+    "contact_glb": null,
+    "role": "running_uphill",
+    "loop": true,
+    "reference_authored": false,
+    "source_time_range": [
+      0,
+      2.2666666507720947
+    ],
+    "semantic_status": "native_clip_role_selected_for_web",
+    "sha256": "7324fc560eba3c7c8687893e867eb7cd3710100c7cf5a72e46e040e8e61361ad"
+  },
+  {
+    "source_id": "000001CD10D6F09C",
+    "name": "ID05_PS99_male_RUN_DOWN",
+    "label": "下坡跑步",
+    "duration": 1.4666666984558105,
+    "human_glb": "人物/共享人物_001/动画/基础人物动画/基础控制动画/running_downhill.glb",
+    "vehicle_glb": null,
+    "position_track": null,
+    "contact_glb": null,
+    "role": "running_downhill",
+    "loop": true,
+    "reference_authored": false,
+    "source_time_range": [
+      0,
+      1.4666666984558105
+    ],
+    "semantic_status": "native_clip_role_selected_for_web",
+    "sha256": "44260f0187b3abf54e890e2abb53149752865378ab3a972eefa0904624448aa5"
+  },
+  {
+    "source_id": "0000011BA1C51721",
+    "name": "ID05_PS99_male_SLIDE_DOWN",
+    "label": "坡面滑落",
+    "duration": 3.133333444595337,
+    "human_glb": "人物/共享人物_001/动画/基础人物动画/基础控制动画/slope_sliding.glb",
+    "vehicle_glb": null,
+    "position_track": null,
+    "contact_glb": null,
+    "role": "slope_sliding",
+    "loop": true,
+    "reference_authored": false,
+    "source_time_range": [
+      0,
+      3.133333444595337
+    ],
+    "semantic_status": "native_clip_role_selected_for_web",
+    "sha256": "b7298ad0846ff44409aef6b0632c5d4cc848fc0cf2622df9577199f403a9f105"
+  },
+  {
+    "source_id": "000001FB52A92740",
+    "name": "ID05_PS00_BOARDWALK_JUMP_Stationary",
+    "label": "起跳参考姿势",
+    "duration": 0.25,
+    "human_glb": "人物/共享人物_001/动画/基础人物动画/参考补齐/jump_start.glb",
+    "vehicle_glb": null,
+    "position_track": null,
+    "contact_glb": null,
+    "role": "jump_start",
+    "loop": false,
+    "reference_authored": true,
+    "source_time_range": [
+      0.2,
+      0.45
+    ],
+    "semantic_status": "authored_reference_not_native_gameplay_state",
+    "sha256": "3d8ebcb0e68a966c15a8503c608ed985aa5aa536ddccf9199d867e460293e99c"
+  },
+  {
+    "source_id": "000001CC63BA2893",
+    "name": "ID05_PS00_male_MENU_IDLE_SQUAT",
+    "label": "蹲伏参考循环",
+    "duration": 4,
+    "human_glb": "人物/共享人物_001/动画/基础人物动画/参考补齐/crouch_idle.glb",
+    "vehicle_glb": null,
+    "position_track": null,
+    "contact_glb": null,
+    "role": "crouch_idle",
+    "loop": true,
+    "reference_authored": true,
+    "source_time_range": [
+      0,
+      4
+    ],
+    "semantic_status": "authored_reference_not_native_gameplay_state",
+    "sha256": "3d7e88993ddcaf51d3598fd5c642358508ac0ee6362013eeca64cbc99c8a343c"
+  },
+  {
+    "source_id": "000001CC63BA2893",
+    "name": "ID05_PS00_male_MENU_IDLE_SQUAT",
+    "label": "蹲走参考步态",
+    "duration": 2.4333334,
+    "human_glb": "人物/共享人物_001/动画/基础人物动画/参考补齐/crouch_walk.glb",
+    "vehicle_glb": null,
+    "position_track": null,
+    "contact_glb": null,
+    "role": "crouch_walk",
+    "loop": true,
+    "reference_authored": true,
+    "source_time_range": [
+      0,
+      2.4333334
+    ],
+    "semantic_status": "authored_reference_not_native_gameplay_state",
+    "sha256": "8bec14148673bc1c8f15c25c7f7f1b31c0104619eaf04056c194aa78afed6ea6"
+  }
+]

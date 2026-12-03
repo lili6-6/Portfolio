@@ -1,0 +1,2 @@
+# Keep the original demo bundles byte-for-byte, including hashed runtime files.
+/website/demos/** -text

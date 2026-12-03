@@ -1,0 +1,26 @@
+#scene-toolbar[hidden],.scene-panel[hidden]{display:none}
+#scene-toolbar,.scene-panel{position:fixed;z-index:10;right:16px;box-sizing:border-box;color:#edf4f7;background:#101f2bf5;border:1px solid #526878;box-shadow:0 12px 44px #08101a60}
+#scene-toolbar{top:16px;display:flex;gap:6px;border-radius:12px;padding:5px}
+.scene-panel{top:73px;width:min(356px,calc(100vw - 32px));max-height:calc(100dvh - 89px);overflow:auto;display:grid;gap:12px;padding:17px;border-radius:12px}
+.scene-panel header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.scene-panel h2,.scene-panel h3,.scene-panel p{margin:0}
+.scene-panel h2{font-size:18px;font-weight:600;line-height:1.8}
+.scene-panel h3{font-size:14px;font-weight:500;color:#c2d3de}
+.scene-panel p{margin-top:5px;color:#bad0dc;font-size:13px;line-height:1.65}
+#scene-toolbar button,.scene-panel button{font:inherit;font-size:13px;color:inherit;border:1px solid #3f5565;border-radius:7px;background:#223545;min-height:34px;padding:6px 10px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left}
+#scene-toolbar button:hover,.scene-panel button:hover,#scene-toolbar button:focus-visible,.scene-panel button:focus-visible{border-color:#b1d3e4}
+#scene-toolbar button[aria-expanded=true],.scene-panel button[aria-pressed=true]{background:#d5e9f4;border-color:#d5e9f4;color:#182d3b}
+#scene-toolbar kbd,.scene-panel kbd{font:12px ui-monospace,monospace;opacity:.76}
+.camera-modes,.camera-follow,.camera-shots{display:grid;gap:6px}
+.camera-modes,.camera-shots{grid-template-columns:repeat(2,minmax(0,1fr))}
+.camera-modes .performance-mode{grid-column:1/-1}
+.camera-follow{grid-template-columns:repeat(3,minmax(0,1fr))}
+.camera-help{border-top:1px solid #354b5c;padding-top:10px}
+.quality-options{display:grid;gap:7px}
+.quality-level{display:flex;align-items:center;gap:6px;white-space:nowrap;opacity:.8;font-size:11px}
+.quality-mark{visibility:hidden}
+.quality-options button[aria-pressed=true] .quality-mark{visibility:visible}
+.scene-status:empty{display:none}
+@media(pointer:coarse){#scene-toolbar [data-hide-tools]{display:none}#scene-toolbar kbd,.scene-panel kbd{display:none}}
+.free-camera{cursor:grab;touch-action:none}
+.free-camera:active{cursor:grabbing}
