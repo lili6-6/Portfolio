@@ -454,6 +454,18 @@ a { color: inherit; text-decoration: none; }
   border-left: 3px solid var(--accent-indigo);
 }
 .project-highlight strong { color: var(--text-primary); }
+.project-highlight.is-honor {
+  background: linear-gradient(105deg, rgba(221, 171, 70, 0.13), rgba(221, 171, 70, 0.035));
+  border: 1px solid rgba(221, 171, 70, 0.48);
+  border-left: 3px solid #d9ac59;
+  box-shadow: inset 0 1px rgba(245, 204, 128, 0.08);
+  transition: border-color 240ms ease, box-shadow 240ms ease;
+}
+.project-highlight.is-honor strong { color: #f2d18f; }
+.project-card:hover .project-highlight.is-honor {
+  border-color: rgba(245, 204, 128, 0.75);
+  box-shadow: 0 0 22px rgba(221, 171, 70, 0.1);
+}
 
 .project-gallery { display: grid; gap: 12px; }
 .project-main {
@@ -725,16 +737,28 @@ a { color: inherit; text-decoration: none; }
 .internship-paper p { margin-top: 10px; font-size: 14px; color: var(--text-tertiary); }
 .internship-showcase, .internship-trials { margin-top: 28px; }
 .internship-media { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.internship-gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-.internship-material-image { min-width: 0; }
-.internship-material-image button { display: block; width: 100%; padding: 0; overflow: hidden; background: #0b1119; border: 1px solid var(--border-standard); border-radius: 12px; cursor: zoom-in; }
+.internship-gallery-track {
+  display: flex; gap: 16px; min-width: 0; overflow-x: auto;
+  overscroll-behavior-inline: contain; scrollbar-width: thin;
+  scrollbar-color: var(--bg-surface-light) transparent;
+  padding: 5px 5px 14px;
+}
+.internship-gallery-controls { display: flex; align-items: center; gap: 6px; }
+.internship-gallery-controls[hidden], .internship-gallery-controls button[hidden] { display: none; }
+.internship-gallery-controls button {
+  display: grid; place-items: center; min-height: 36px; min-width: 36px; padding: 5px 9px;
+  border: 1px solid var(--border-standard); border-radius: 8px;
+  background: var(--bg-surface); color: var(--text-secondary);
+  font: inherit; font-size: 13px; cursor: pointer;
+  transition: background 200ms ease, border-color 200ms ease;
+}
+.internship-gallery-controls button:hover { border-color: var(--accent-indigo); background: var(--bg-surface-light); }
+.internship-gallery-controls svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.internship-material-image { flex: 0 0 calc((100% - 32px) / 3.12); min-width: 0; }
+.internship-material-image button { display: block; width: 100%; padding: 0; overflow: hidden; background: #0b1119; border: 1px solid var(--border-standard); border-radius: 12px; cursor: zoom-in; transition: border-color 240ms ease, box-shadow 240ms ease; }
+.internship-material-image button:hover { border-color: rgba(124, 138, 255, 0.55); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2); }
 .internship-material-image img { width: 100%; aspect-ratio: 16 / 10; object-fit: contain; }
 .internship-material-image figcaption { margin-top: 9px; font-size: 14px; color: var(--text-tertiary); line-height: 1.7; }
-.internship-more-materials { margin-top: 18px; border: 1px solid var(--border-standard); border-radius: 12px; padding: 16px; }
-.internship-more-materials summary { color: var(--text-secondary); font-size: 14px; cursor: pointer; }
-.internship-more-materials[open] summary { margin-bottom: 18px; }
-.internship-architecture { margin-top: 18px; }
-.internship-architecture img { aspect-ratio: auto; height: auto; }
 .internship-comparison, .internship-performances { margin-top: 32px; }
 .internship-media-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-bottom: 16px; }
 .internship-media-heading h4 { margin-bottom: 0; }
@@ -811,7 +835,7 @@ a { color: inherit; text-decoration: none; }
 .overview-card { background: rgba(15,16,17,0.65); border: 1px solid var(--border-standard); }
 .practice-list li { padding: 16px !important; border: 1px solid var(--border-standard); border-radius: 12px; background: rgba(255,255,255,0.015); }
 .practice-list li::before { display: none; }
-.practice-list li:nth-child(-n+2) { background: linear-gradient(110deg, rgba(94,106,210,0.12), transparent); border-color: rgba(124,138,255,0.18); }
+.practice-list li:first-child { background: linear-gradient(110deg, rgba(94,106,210,0.12), transparent); border-color: rgba(124,138,255,0.18); }
 .practice-list li strong { display: inline-block; font-size: 18px; margin-bottom: 5px; }
 .experience-timeline { gap: 0 !important; }
 .experience-timeline li { border-left: 1px solid rgba(124,138,255,0.2); margin-left: 4px; padding: 0 0 24px 20px; }
@@ -842,12 +866,28 @@ a { color: inherit; text-decoration: none; }
 .internship-method { display: grid; grid-template-columns: 150px 1fr; gap: 14px; margin-top: 20px; padding: 16px 0; font-size: 14px; line-height: 1.8; color: var(--text-tertiary); }
 .internship-method strong { color: var(--text-secondary); font-weight: 510; }
 :focus-visible { outline: 2px solid var(--accent-hover); outline-offset: 4px; }
+.reveal .section-label-bar { transform: scaleX(0); transform-origin: left; transition: transform 550ms cubic-bezier(0.16, 1, 0.3, 1) 100ms; }
+.reveal.visible .section-label-bar { transform: scaleX(1); }
+@media (min-width: 1121px) and (prefers-reduced-motion: no-preference) {
+  .skill-card.reveal:nth-child(3n + 2):not(:hover) { transition-delay: 45ms; }
+  .skill-card.reveal:nth-child(3n + 3):not(:hover) { transition-delay: 90ms; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .internship-material-image img { transition: transform 380ms ease; }
+  .internship-material-image button:hover img { transform: scale(1.035); }
+  .btn:active, .filter-btn:active, .internship-gallery-controls button:active { transform: scale(0.97); }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
+  .reveal .section-label-bar { transform: none; transition: none; }
+  .btn, .project-highlight, .project-main img, .thumb, .award-item, .certificate-card img { transition: none; }
+  .btn:hover, .project-card:hover, .skill-card:hover, .project-card:hover .project-main img,
+  .thumb:hover, .thumb.active, .award-item:hover, .certificate-card:hover img { transform: none; }
 }
 
 @media (max-width: 1120px) {
+  .internship-material-image { flex-basis: calc((100% - 16px) / 2.12); }
   .hero-shell, .overview-grid, .awards-layout, .contact-shell, .project-top, .project-bottom {
     grid-template-columns: 1fr;
   }
@@ -861,7 +901,7 @@ a { color: inherit; text-decoration: none; }
   .internship-card { padding: 24px; }
   .internship-fields { grid-template-columns: 1fr; }
   .internship-media { grid-template-columns: 1fr; }
-  .internship-gallery-grid { grid-template-columns: 1fr; }
+  .internship-material-image { flex-basis: 85%; }
   .internship-comparison-player { aspect-ratio: 16 / 9; }
   .internship-highlights { grid-template-columns: 1fr; }
   .internship-highlights > div { padding: 20px; }
@@ -1015,10 +1055,9 @@ a { color: inherit; text-decoration: none; }
         <div class="overview-card card-lg reveal">
           <h3>主要开发经历</h3>
           <ul class="practice-list">
-            <li><strong>WorldKit · 世界模型引擎</strong><br>参与引擎搭建与架构整理，开发主体控制、载具驱动、公共相机和骑乘机制，支持不同资产与工具入口共用运行能力。</li>
-            <li><strong>Atlas · 资产库与交付平台</strong><br>建设模型、动画、场景的上传、预览、版本与下载功能，完善依赖管理、增量更新和审核追溯。</li>
+            <li><strong>Loopit · 世界模型引擎开发实习</strong><br>参与 WorldKit 引擎搭建，开发主体控制、载具驱动、公共相机及骑乘机制，并建设 Atlas 的资产预览、版本交付和审核功能。使用 Codex、Antigravity 辅助实现、调试与回归验证。</li>
             <li><strong>Unity · 游戏客户端与玩法系统</strong><br>完成 2D / 3D 游戏中的角色技能、NPC / Boss AI、UI、数据持久化和 URP 表现，积累团队协作与发布经验。</li>
-            <li><strong>AI 协同开发 · 从原型到工程迭代</strong><br>在实习中使用 Codex、Antigravity 组织需求拆解、代码实现和回归验证；结合已有 Agent 流水线项目推进工具化开发。</li>
+            <li><strong>SpriteAnim Harness · 动画生产工具</strong><br>构建序列帧动画生产流程，用 Agent 编排需求解析、生成和校验，并通过 Docker 部署。</li>
           </ul>
         </div>
           <div class="overview-card card-lg reveal">
@@ -1117,43 +1156,43 @@ a { color: inherit; text-decoration: none; }
           <p>署名作者 Jialin Liu · arXiv 技术报告 · 2026.11</p>
         </div>
         <div class="internship-showcase" id="internshipMaterials">
-          <h4>引擎与资产库</h4>
-          <div data-internship-gallery>
-            <div class="internship-gallery-grid">
-              <figure class="internship-material-image">
-                <button type="button" data-lightbox="WorldKit · Playground 场景与开发入口" data-src="assets/internships/loopit/images/playground-01-snow-overview.png" aria-label="放大WorldKit · Playground 场景与开发入口"><img src="assets/internships/loopit/images/playground-01-snow-overview.png" alt="WorldKit · Playground 场景与开发入口" loading="lazy" /></button>
-                <figcaption>WorldKit · Playground 场景与开发入口</figcaption>
-              </figure>
-              <figure class="internship-material-image">
-                <button type="button" data-lightbox="Atlas · 资产总览与分类管理" data-src="assets/internships/loopit/images/atlas-01-asset-overview.png" aria-label="放大Atlas · 资产总览与分类管理"><img src="assets/internships/loopit/images/atlas-01-asset-overview.png" alt="Atlas · 资产总览与分类管理" loading="lazy" /></button>
-                <figcaption>Atlas · 资产总览与分类管理</figcaption>
-              </figure>
+          <div class="internship-media-heading internship-gallery-heading">
+            <h4 id="internshipGalleryHeading">引擎与资产库</h4>
+            <div class="internship-gallery-controls" hidden>
+              <button type="button" data-gallery-step="-1" aria-label="上一张截图" aria-controls="internshipGalleryTrack"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 5-5 5 5 5" /></svg></button>
+              <button type="button" data-gallery-toggle aria-controls="internshipGalleryTrack">暂停滚动</button>
+              <button type="button" data-gallery-step="1" aria-label="下一张截图" aria-controls="internshipGalleryTrack"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5" /></svg></button>
             </div>
-            <details class="internship-more-materials">
-              <summary>更多平台截图与架构关系</summary>
-              <div class="internship-gallery-grid">
-              <figure class="internship-material-image">
-                <button type="button" data-lightbox="Playground · 军事仓库场景" data-src="assets/internships/loopit/images/playground-03-military-overview.png" aria-label="放大Playground · 军事仓库场景"><img src="assets/internships/loopit/images/playground-03-military-overview.png" alt="Playground · 军事仓库场景" loading="lazy" /></button>
-                <figcaption>Playground · 军事仓库场景</figcaption>
-              </figure>
-              <figure class="internship-material-image">
-                <button type="button" data-lightbox="Atlas · 人物预览与动作详情" data-src="assets/internships/loopit/images/atlas-02-character-and-motions.png" aria-label="放大Atlas · 人物预览与动作详情"><img src="assets/internships/loopit/images/atlas-02-character-and-motions.png" alt="Atlas · 人物预览与动作详情" loading="lazy" /></button>
-                <figcaption>Atlas · 人物预览与动作详情</figcaption>
-              </figure>
-              <figure class="internship-material-image">
-                <button type="button" data-lightbox="Atlas · 场景资产目录" data-src="assets/internships/loopit/images/atlas-03-scene-library-backup.png" aria-label="放大Atlas · 场景资产目录"><img src="assets/internships/loopit/images/atlas-03-scene-library-backup.png" alt="Atlas · 场景资产目录" loading="lazy" /></button>
-                <figcaption>Atlas · 场景资产目录</figcaption>
-              </figure>
-              <figure class="internship-material-image">
-                <button type="button" data-lightbox="Playground · 场景演出与工具界面" data-src="assets/internships/loopit/images/bench-snow-ice-lake-ui.png" aria-label="放大Playground · 场景演出与工具界面"><img src="assets/internships/loopit/images/bench-snow-ice-lake-ui.png" alt="Playground · 场景演出与工具界面" loading="lazy" /></button>
-                <figcaption>Playground · 场景演出与工具界面</figcaption>
-              </figure>
-              </div>
-              <figure class="internship-material-image internship-architecture">
-                <button type="button" data-lightbox="资产制作、Atlas 与 SDK 的架构关系" data-src="assets/internships/loopit/architecture-ai.svg" aria-label="放大架构关系图"><img src="assets/internships/loopit/architecture-ai.svg" alt="资产制作、Atlas 资产库与 SDK 运行时之间的架构关系" loading="lazy" /></button>
-                <figcaption>资产制作、Atlas 与 SDK 的架构关系</figcaption>
-              </figure>
-            </details>
+          </div>
+          <div class="internship-gallery-track" id="internshipGalleryTrack" data-internship-gallery role="region" aria-labelledby="internshipGalleryHeading" tabindex="0">
+            <figure class="internship-material-image">
+              <button type="button" data-lightbox="WorldKit · Playground 场景与开发入口" data-src="assets/internships/loopit/images/playground-01-snow-overview.png" aria-label="放大WorldKit · Playground 场景与开发入口"><img src="assets/internships/loopit/images/playground-01-snow-overview.png" alt="WorldKit · Playground 场景与开发入口" loading="lazy" /></button>
+              <figcaption>WorldKit · Playground 场景与开发入口</figcaption>
+            </figure>
+            <figure class="internship-material-image">
+              <button type="button" data-lightbox="Atlas · 资产总览与分类管理" data-src="assets/internships/loopit/images/atlas-01-asset-overview.png" aria-label="放大Atlas · 资产总览与分类管理"><img src="assets/internships/loopit/images/atlas-01-asset-overview.png" alt="Atlas · 资产总览与分类管理" loading="lazy" /></button>
+              <figcaption>Atlas · 资产总览与分类管理</figcaption>
+            </figure>
+            <figure class="internship-material-image">
+              <button type="button" data-lightbox="Playground · 军事仓库场景" data-src="assets/internships/loopit/images/playground-03-military-overview.png" aria-label="放大Playground · 军事仓库场景"><img src="assets/internships/loopit/images/playground-03-military-overview.png" alt="Playground · 军事仓库场景" loading="lazy" /></button>
+              <figcaption>Playground · 军事仓库场景</figcaption>
+            </figure>
+            <figure class="internship-material-image">
+              <button type="button" data-lightbox="Atlas · 人物预览与动作详情" data-src="assets/internships/loopit/images/atlas-02-character-and-motions.png" aria-label="放大Atlas · 人物预览与动作详情"><img src="assets/internships/loopit/images/atlas-02-character-and-motions.png" alt="Atlas · 人物预览与动作详情" loading="lazy" /></button>
+              <figcaption>Atlas · 人物预览与动作详情</figcaption>
+            </figure>
+            <figure class="internship-material-image">
+              <button type="button" data-lightbox="Atlas · 场景资产目录" data-src="assets/internships/loopit/images/atlas-03-scene-library-backup.png" aria-label="放大Atlas · 场景资产目录"><img src="assets/internships/loopit/images/atlas-03-scene-library-backup.png" alt="Atlas · 场景资产目录" loading="lazy" /></button>
+              <figcaption>Atlas · 场景资产目录</figcaption>
+            </figure>
+            <figure class="internship-material-image">
+              <button type="button" data-lightbox="Playground · 场景演出与工具界面" data-src="assets/internships/loopit/images/bench-snow-ice-lake-ui.png" aria-label="放大Playground · 场景演出与工具界面"><img src="assets/internships/loopit/images/bench-snow-ice-lake-ui.png" alt="Playground · 场景演出与工具界面" loading="lazy" /></button>
+              <figcaption>Playground · 场景演出与工具界面</figcaption>
+            </figure>
+            <figure class="internship-material-image">
+              <button type="button" data-lightbox="资产制作、Atlas 与 SDK 的架构关系" data-src="assets/internships/loopit/architecture-ai.svg" aria-label="放大架构关系图"><img src="assets/internships/loopit/architecture-ai.svg" alt="资产制作、Atlas 资产库与 SDK 运行时之间的架构关系" loading="lazy" /></button>
+              <figcaption>资产制作、Atlas 与 SDK 的架构关系</figcaption>
+            </figure>
           </div>
           <section class="internship-comparison" aria-labelledby="internshipComparisonHeading">
             <div class="internship-media-heading">
@@ -1492,6 +1531,7 @@ const projects = [
       "搭建 Agent → Unity 的 AI 工作流：通过大模型生成代码框架与脚本原型，手动优化完成最终集成，48h 完成全流程。",
       "作为唯一程序与团队负责人，负责整体开发、Git 分支策略管理与版本控制，保障 48h 比赛节奏的高效协作。"
     ],
+    honor: true,
     achievement: "<strong>项目成果：</strong>CIGA 2026 西安站 GameJam 参赛作品；获得 CIGA 最受喜爱奖。",
     summary: { type: "项目类型", role: "整体开发 / 唯一程序", focus: "TopdownEngine、3D漫游、双梦境玩法、Agent工作流", output: "48h内完成的3D第三人称多玩法叙事体验" },
     video: { type: "bilibili", src: "https://player.bilibili.com/player.html?bvid=BV17cT26yE4w&autoplay=0", poster: "assets/projects/dream-who-to-be/images/dream_cover.png", title: "" },
@@ -1516,6 +1556,7 @@ const projects = [
       "实现场景交互与机关触发机制，整合 Cinemachine 摄像机镜头切换与关卡流程衔接。",
       "集成 Unity Localization 实现游戏双语切换，搭建 Steam 商店页并完成上架流程。"
     ],
+    honor: true,
     achievement: "<strong>项目成果：</strong>获得 Unity 中国开发挑战赛网络人气奖第四名（进入决赛）；成功上架 Steam 商店页。",
     summary: { type: "项目类型", role: "玩法 / 战斗 / 关卡整合开发", focus: "多形态技能、Boss AI、场景反馈、双语切换", output: "具备上线与比赛属性的完整 2D 动作关卡体验" },
     video: { type: "bilibili", src: "https://player.bilibili.com/player.html?bvid=BV11K376HEn2&autoplay=0", poster: "assets/projects/glowborn/images/project2_1.jpg", title: "" },
@@ -1585,6 +1626,7 @@ const projects = [
       "构建成就与事件触发系统，监听收集与交互行为，通过 ScriptableObject 事件表解锁特殊天气与过场动画。",
       "集成阿里云百炼 AI 接口，实现漂流瓶异步消息交互与 AI 回复的动态构建。"
     ],
+    honor: true,
     achievement: "<strong>项目成果：</strong>2026 国际大学生数字艺术设计大赛-铜奖（游戏程序设计赛道）；未来设计师（NCDA）-陕西赛区三等奖（《情绪漂流瓶》）。",
     summary: { type: "项目类型", role: "核心玩法系统开发", focus: "动态天气、情绪收集、AI 回复、钓取交互", output: "情绪表达与异步互动结合的轻叙事体验" },
     video: { type: "bilibili", src: "https://player.bilibili.com/player.html?bvid=BV1Fq3j6GEuE&autoplay=0", poster: "assets/projects/emotion-drift-bottle/images/project3_1.jpg", title: "" },
@@ -1605,6 +1647,7 @@ const projects = [
       "实现 Kinect 骨骼数据到 2D 皮影角色的坐标映射算法：姿态转换、空间映射、Z 轴翻转与关键点插值。",
       "引入物理驱动效果，结合关键点运动与弹簧动力学实现皮影骨骼的动态响应，增强动作自然度。"
     ],
+    honor: true,
     achievement: "<strong>项目成果：</strong>受邀亮相 CCF 学术大会展示，参与学术论文撰写及发明专利申报；睿抗机器人开发者大赛全国一等奖等多项奖项。",
     summary: { type: "项目类型", role: "整体流程开发 / 架构设计", focus: "Kinect 数据处理、2D 映射、物理响应、科研展示", output: "传统文化与实时交互技术结合的展示系统" },
     video: { type: "bilibili", src: "https://player.bilibili.com/player.html?bvid=BV13Wgz64EZs&autoplay=0", poster: "assets/projects/kinect-shadow/images/project5_1.jpg", title: "" },
@@ -1651,6 +1694,7 @@ const projects = [
       "构建 AI 意识进化叙事框架：三阶段行为模式（服从 → 自我怀疑 → 反抗），由周目条件变量动态切换。",
       "开发角色行为状态机，根据周目进度动态切换 AI 控制模式与玩家交互权限。"
     ],
+    honor: true,
     achievement: "<strong>项目成果：</strong>未来设计师（NCDA）-全国总决赛二等奖（《迭代》）；参加 2026 网易 MiniGame 比赛并完成初赛作品提交；上架 TapTap 游戏平台。",
     summary: { type: "项目类型", role: "整体开发 / 全技术", focus: "AI寻路、阿里云百炼叙事、多周目系统、AI意识进化", output: "AI意识觉醒叙事+平台跳跃玩法融合的多周目体验" },
     video: { type: "bilibili", src: "https://player.bilibili.com/player.html?bvid=BV1EB3j6rE1r&autoplay=0", poster: "assets/projects/iterate/images/iterate_1.png", title: "" },
@@ -1773,6 +1817,91 @@ function summaryRows(s) {
   return Object.entries(s).filter(([k]) => k !== 'type').map(([k, v]) => `<div><dt>${summaryLabels[k] || k}</dt><dd>${v}</dd></div>`).join('');
 }
 
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+function setupInternshipGallery() {
+  const track = document.querySelector('[data-internship-gallery]');
+  const controls = document.querySelector('.internship-gallery-controls');
+  const toggle = controls.querySelector('[data-gallery-toggle]');
+  const canHover = window.matchMedia('(hover: hover)');
+  let paused = false;
+  let inView = false;
+  let dragging = false;
+  let waitUntil = 0;
+  let frame = 0;
+  let lastFrame = 0;
+  let remainder = 0;
+  let direction = 1;
+
+  function scroll(timestamp) {
+    frame = 0;
+    const elapsed = lastFrame ? Math.min(timestamp - lastFrame, 40) : 0;
+    lastFrame = timestamp;
+    const hovering = canHover.matches && track.matches(':hover');
+    const active = timestamp >= waitUntil && !dragging && !hovering && !track.matches(':focus-within') && !lightbox.classList.contains('active');
+    const limit = track.scrollWidth - track.clientWidth;
+    if (active && limit > 0) {
+      remainder += elapsed * 0.032; // 32 px per second, independent of refresh rate.
+      const step = Math.floor(remainder);
+      remainder -= step;
+      if (step) track.scrollLeft += direction * step;
+      if ((direction === 1 && track.scrollLeft >= limit - 1) || (direction === -1 && track.scrollLeft <= 1)) {
+        direction *= -1;
+        waitUntil = timestamp + 900;
+      }
+    }
+    updatePlayback();
+  }
+
+  function updatePlayback() {
+    if (inView && !paused && !reducedMotion.matches && !document.hidden) {
+      if (!frame) frame = requestAnimationFrame(scroll);
+    } else {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      lastFrame = 0;
+      remainder = 0;
+    }
+  }
+
+  function pauseAfterInput() { waitUntil = performance.now() + 2600; }
+
+  controls.hidden = false;
+  toggle.hidden = reducedMotion.matches;
+  toggle.addEventListener('click', () => {
+    paused = !paused;
+    toggle.textContent = paused ? '启动滚动' : '暂停滚动';
+    if (!paused) waitUntil = 0;
+    updatePlayback();
+  });
+  controls.querySelectorAll('[data-gallery-step]').forEach(button => button.addEventListener('click', () => {
+    const distance = track.children[1].offsetLeft - track.children[0].offsetLeft;
+    const index = Math.round(track.scrollLeft / distance) + Number(button.dataset.galleryStep);
+    pauseAfterInput();
+    track.scrollTo({ left: index * distance, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+  }));
+  track.addEventListener('pointerdown', () => { dragging = true; });
+  for (const type of ['pointerup', 'pointercancel']) {
+    window.addEventListener(type, () => {
+      if (!dragging) return;
+      dragging = false;
+      pauseAfterInput();
+    });
+  }
+  track.addEventListener('wheel', pauseAfterInput, { passive: true });
+  track.addEventListener('keydown', pauseAfterInput);
+  const observer = new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    updatePlayback();
+  });
+  observer.observe(track);
+  document.addEventListener('visibilitychange', updatePlayback);
+  reducedMotion.addEventListener('change', () => {
+    toggle.hidden = reducedMotion.matches;
+    updatePlayback();
+  });
+}
+
 function setupInternshipMedia() {
   const player = document.getElementById('internshipComparisonVideo');
   const heading = document.getElementById('internshipCaseTitle');
@@ -1846,7 +1975,7 @@ function renderProjects() {
             </div>
             <div class="project-tags">${p.tags.map(t => `<span>${t}</span>`).join('')}</div>
             <div class="project-desc">${p.desc}</div>
-            ${p.achievement ? `<div class="project-highlight">${p.achievement}</div>` : ''}
+            ${p.achievement ? `<div class="project-highlight${p.honor ? ' is-honor' : ''}">${p.achievement}</div>` : ''}
             ${p.capabilities ? `<div class="project-cap-labels">${p.capabilities.map(c => `<span>${c}</span>`).join('')}</div>` : ''}
           </div>
           <div class="project-gallery" data-gallery-index="${pi}">
@@ -1888,7 +2017,6 @@ function renderProjects() {
   bindProjectGalleries();
   setupReveal();
   bindLightbox();
-  setupSmoothScroll();
 }
 
 function bindProjectGalleries() {
@@ -1978,6 +2106,10 @@ function setupReveal() {
 
 function animateCounters() {
   const counters = document.querySelectorAll('[data-count]');
+  if (reducedMotion.matches) {
+    counters.forEach(counter => { counter.textContent = counter.dataset.count; });
+    return;
+  }
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
@@ -2076,13 +2208,13 @@ function handleScrollEffects() {
 }
 
 function setupSmoothScroll() {
-  document.querySelectorAll('a[href^="#"]').forEach(link => {
-    link.addEventListener('click', (event) => {
-      const target = document.querySelector(link.getAttribute('href'));
-      if (!target) return;
-      event.preventDefault();
-      window.scrollTo({ top: target.getBoundingClientRect().top + window.pageYOffset - 80, behavior: 'smooth' });
-    });
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const target = document.getElementById(link.hash.slice(1));
+    if (!target) return;
+    event.preventDefault();
+    window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 80, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
   });
 }
 
@@ -2091,6 +2223,7 @@ lightboxClose.addEventListener('click', closeLightbox);
 lightboxPrev.addEventListener('click', (event) => { event.stopPropagation(); goLightboxPrev(); });
 lightboxNext.addEventListener('click', (event) => { event.stopPropagation(); goLightboxNext(); });
 document.addEventListener('keydown', (event) => {
+  if (!lightbox.classList.contains('active')) return;
   if (event.key === 'Escape') closeLightbox();
   else if (event.key === 'ArrowLeft') goLightboxPrev();
   else if (event.key === 'ArrowRight') goLightboxNext();
@@ -2108,6 +2241,7 @@ function syncColumnHeights() {
   }
 }
 
+setupInternshipGallery();
 setupInternshipMedia();
 renderSkills();
 renderFilters();
